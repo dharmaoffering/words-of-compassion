@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>慈語回鄉路</title><meta name="description" content="擲骰、念慈語、降脾氣、立外功，一起走回家鄉。"><meta name="theme-color" content="#d6f1f4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23fdcfa6'/><path d='M22 52 50 26 78 52V80H22Z' fill='%23e9804d'/><path d='M42 80V60h16v20Z' fill='%23fff3b0'/></svg>">
+<style>
+@font-face{font-family:ZM;font-weight:900;src:url(assets/zenmaru.woff2) format("woff2");font-display:swap}
+@font-face{font-family:HN;font-weight:400 900;src:url(assets/goround.woff2) format("woff2");font-display:swap}
+:root{--ink:#1b2145;--sub:#515a80;--bg:#d6f1f4;--self:#aab2f7;--merit:#b9f268;--recite:#8fdde6;--life:#fff;--tao:#fdc896;--wu:#1b2145;--start:#7d8bf0;--paper:#fffdf6}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:ZM,HN,"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:4px solid #ff8a1f;outline-offset:2px}
+.hide{display:none!important}
+.b{background:var(--ink);color:#fff;border-radius:99px;padding:12px 26px;font-size:18px;min-height:48px;transition:transform .12s}
+.b:active{transform:scale(.96)}.b.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #1b214533}.b.g{background:var(--merit);color:var(--ink)}.b.o{background:#ff9a4a;color:var(--ink)}
+.b:disabled{opacity:.42;cursor:not-allowed}
+/* 首頁 */
+#home{min-height:100%;background:url(assets/home.jpg) 20% center/cover;display:flex;align-items:center;justify-content:flex-end;padding:24px clamp(16px,5vw,80px)}
+.pan{background:var(--paper);border-radius:28px;padding:clamp(20px,3vw,36px);width:min(560px,100%);box-shadow:0 14px 40px #1b214544}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.1}.pan p{color:var(--sub);font-size:17px;line-height:1.6;margin:8px 0 18px}
+.pl{display:flex;gap:10px;align-items:center;margin-bottom:10px}.pl svg{width:42px;height:46px;flex:none}.pl input{flex:1;min-width:0;border:2px solid #c9d3e6;border-radius:14px;padding:10px 14px;font-size:18px;background:#fff}
+.pl button{width:44px;height:44px;border-radius:50%;background:#e9eef6;font-size:20px;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* 遊戲 */
+#game{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:14px;max-width:1560px;margin:auto}
+#bw{display:flex;align-items:center;justify-content:center;min-height:0;container-type:size}
+#board{position:relative;width:min(100cqw,calc(100cqh*1.52));aspect-ratio:1.52;display:grid;grid-template:repeat(7,1fr)/repeat(9,1fr);gap:.7%}
+.c{position:relative;border-radius:14%/18%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0;font-size:clamp(13px,2.5cqw,32px);transition:transform .15s,box-shadow .15s}
+.c small{font-size:clamp(9px,1.05cqw,14px);opacity:.82}.c i{position:absolute;left:7%;top:4%;font-style:normal;font-size:clamp(9px,1cqw,13px);opacity:.6}
+.c.on{box-shadow:0 0 0 4px #ff8a1f;transform:scale(1.06);z-index:2}
+.self{background:var(--self)}.merit{background:var(--merit)}.recite{background:var(--recite)}.life{background:var(--life)}.tao{background:var(--tao)}.wu{background:var(--wu);color:#fff}.start{background:var(--start)}
+#mid{grid-area:2/2/7/9;background:#fff url(assets/good.jpg) center bottom/cover;border-radius:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqh;text-align:center}
+#mid:before{content:"";position:absolute;inset:0;background:#fffdf6c9}#mid>*{position:relative}
+#mid h2{font-size:clamp(20px,5cqw,62px);line-height:1}#who{font-size:clamp(15px,2.4cqw,28px)}#hint{font-size:clamp(12px,1.5cqw,18px);color:var(--sub);min-height:1.4em}
+.die{--s:clamp(46px,8.5cqw,96px);width:var(--s);aspect-ratio:1;background:#fff;border-radius:22%;box-shadow:0 5px 0 #c5cfe2,0 8px 18px #1b214533;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:calc(var(--s)*.13)}
+.die span{border-radius:50%;margin:10%}.die .p{background:var(--ink)}.die.r{animation:sh .18s infinite}@keyframes sh{50%{transform:rotate(18deg) scale(1.08)}75%{transform:rotate(-16deg)}}
+.mb{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#mid .b{font-size:clamp(15px,1.9cqw,22px)}.lk{background:none;text-decoration:underline;color:var(--sub);font-size:clamp(13px,1.3cqw,16px);min-height:44px;padding:0 8px}
+.tk{position:absolute;width:5.6%;z-index:5;pointer-events:none;transition:left .28s,top .28s;filter:drop-shadow(0 2px 2px #0005)}.tk svg{display:block;width:100%}.tk.me svg{animation:hop .8s infinite}@keyframes hop{50%{transform:translateY(-12%)}}
+#side{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;padding:4px}
+.top{display:flex;gap:8px}.top button,.top span{flex:1;background:#fff;border-radius:99px;min-height:44px;font-size:15px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.p1{background:#fff;border-radius:20px;padding:12px 14px;border:4px solid transparent}.p1.on{border-color:var(--pc)}
+.ph{display:flex;align-items:center;gap:8px;font-size:19px}.ph svg{width:30px;height:34px;flex:none}.ph b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ph span{font-size:13px;color:var(--sub);white-space:nowrap}
+.bar{display:grid;grid-template-columns:68px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin-top:7px}.bar div{height:12px;border-radius:9px;background:#e6ecf5;overflow:hidden}.bar u{display:block;height:100%;border-radius:9px;transition:width .6s}.bar em{font-style:normal;text-align:right;font-size:16px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;font-size:13px}.tg>*{background:#eef3f9;border-radius:99px;padding:5px 10px}.tg button{min-height:32px;text-decoration:underline}.tg .gold{background:#ffe08a}.tg .debt{background:#ffd3c7}
+#log{font-size:14px;line-height:1.6;color:var(--sub);background:#ffffff99;border-radius:18px;padding:10px 14px}
+/* 情境頁 */
+#sc{position:fixed;inset:0;z-index:20;background:#1b2145;display:flex;align-items:center;justify-content:flex-end;padding:clamp(12px,4vw,70px);overflow:auto}
+#sc .bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% center}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.card{position:relative;background:var(--paper);border-radius:28px;padding:clamp(18px,2.6vw,40px);width:min(50vw,780px);max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 16px 50px #0006;animation:in .35s}@keyframes in{from{transform:translateY(26px);opacity:0}}
+.tag{display:inline-block;border-radius:99px;padding:5px 16px;font-size:17px;margin-bottom:12px}.card h3{font-size:clamp(28px,3.8vw,56px);line-height:1.2}.card .q{font-size:clamp(23px,2.7vw,42px);line-height:1.5;white-space:pre-line;text-wrap:pretty}.card .q.m{font-size:clamp(20px,2.1vw,32px)}.card .q.s{font-size:clamp(17px,1.65vw,25px)}
+.card .d{font-size:clamp(17px,1.5vw,22px);line-height:1.6;color:var(--sub);margin-top:10px;white-space:pre-line}.card .e{display:inline-block;margin-top:14px;border-radius:99px;padding:8px 22px;font-size:clamp(19px,1.9vw,28px)}
+.ch{display:flex;flex-direction:column;gap:10px;margin-top:20px}.ch .b{text-align:left;border-radius:20px;padding:12px 22px;line-height:1.35}.ch small{display:block;font-size:14px;opacity:.85}
+.ch.one{align-items:flex-start}.list{display:grid;gap:10px;margin-top:14px}.list>div{background:#eef6f8;border-radius:16px;padding:12px 16px;font-size:17px;line-height:1.55;white-space:pre-line}
+.rs{display:grid;gap:10px;margin-top:14px}.rs>div{background:#eef6f8;border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;font-size:18px}.rs svg{width:36px}.rs small{display:block;color:var(--sub);font-size:14px}.rs strong{font-size:22px}
+.card table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}.card td{padding:8px;border-top:2px solid #e3eaf3;line-height:1.5;vertical-align:top}.card td:first-child{white-space:nowrap}
+@media (orientation:portrait){
+ #game{height:auto;grid-template-columns:1fr;padding:8px;gap:10px}#bw{container-type:inline-size;height:auto}#board{width:100cqw;aspect-ratio:.98}.c{font-size:clamp(13px,4cqw,30px);border-radius:10px}.c small{display:none}.c i{font-size:9px}
+ #mid{gap:8px;border-radius:18px}#mid h2{font-size:clamp(24px,7.5cqw,56px)}#who{font-size:clamp(17px,4.4cqw,28px)}#hint{font-size:14px;padding:0 8px}.die{--s:clamp(54px,15cqw,96px)}.tk{width:8%}
+ #sc{align-items:flex-end;padding:10px}#sc .bg{height:62%;object-position:12% center}#sc.candle .bg{object-position:90% center}.card{width:100%;max-height:72dvh}#home{align-items:flex-end;justify-content:center;background-position:12% center}}
+@media (max-height:520px) and (orientation:landscape){#game{height:auto;grid-template-columns:minmax(0,1fr) 250px}#bw{container-type:inline-size;height:auto}#board{width:min(100cqw,calc((100dvh - 24px)*1.52))}#game{padding:8px;gap:10px}.c small{display:none}#hint{display:none}#mid{gap:4px}.card{width:60vw;padding:14px 20px;border-radius:20px}#sc{padding:10px}.card h3{font-size:25px}.card .q{font-size:21px}.card .q.m{font-size:18px}.card .q.s{font-size:15px}.card .d{font-size:15px;margin-top:4px}.card .e{margin-top:8px;padding:4px 16px;font-size:17px}.tag{margin-bottom:6px;font-size:14px;padding:3px 12px}.ch{margin-top:10px;gap:8px;flex-flow:row wrap}.ch .b{padding:7px 16px;font-size:16px;border-radius:16px;flex:1 1 40%}.ch.one .b{flex:none}.ch small{font-size:12px}.rs>div{padding:6px 12px}#home{padding:10px}.pan{padding:14px 20px}.pan p{font-size:14px;margin:4px 0 8px}h1{font-size:32px}.pl{margin-bottom:6px}.pl input{padding:6px 12px}.row{margin-top:8px}}
+#sc.candle{justify-content:flex-start}#sc.candle .bg{object-position:88% center}
+@media (min-width:1100px){#sc.candle .card{width:min(54vw,860px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="home"><div class="pan"><h1>慈語回鄉路</h1><p>擲骰走路、大聲念慈語，一路降脾氣、立外功，大家一起走回家鄉。同一個畫面輪流玩，1 到 6 人。</p><div id="pls"></div>
+<div class="row"><button class="b l" id="add">加一位</button><button class="b o" id="go">開始回鄉</button></div><div class="row"><button class="b g hide" id="cont">接續上次</button><button class="b l" id="how0">玩法</button></div></div></main>
+<main id="game" class="hide"><div id="bw"><div id="board"><div id="mid"><h2>慈語回鄉路</h2><div id="who" aria-live="polite"></div><div id="die" class="die" role="img"></div><div class="mb" id="act"></div><div id="hint"></div></div></div></div>
+<aside id="side"><div class="top"><span id="tm"></span><button id="how">玩法</button><button id="snd"></button><button id="quit">結束</button></div><div id="ps"></div><div id="log"></div></aside></main>
+<div id="sc" class="hide" role="dialog" aria-modal="true"></div><canvas id="fx"></canvas>
+<script>
+const D={"self":[{"t":"不要只談論人的是非，多看看他人的好處，去發覺人性的美麗與單純，這才是般若智慧。","s":"師尊叮嚀慈語　第 069 則","d":1},{"t":"六祖云：「內心謙下是功，眾生平等是德。」\n時刻存著感恩和懺悔的心，去觀察周遭環境的順逆，對這一切都用一份微笑的心懷去注視，則免除了許多煩惱。","s":"師尊叮嚀慈語　第 006 則","d":2},{"t":"先我修道而歸者為古哲，先我而修道者為前賢，與我共存而修道者為同修，此皆千生有幸的良師益友，都有值得我們尊敬、禮叩之處，應當時時存著謙卑心去學道。","s":"師尊叮嚀慈語　第 028 則","d":1},{"t":"白陽弟子要培養廣大寬闊的胸懷，慶幸他人的成功。讚美他人的傑出、禮敬他人的辛勞！培養讓世界與我們一同歡笑、也讓宇宙與我們歡笑、讓眾生與我們歡笑的精神。","s":"師尊叮嚀慈語　第 005 則","d":1},{"t":"時時珍惜一切因緣，而又不攀執一切因緣，則一切因緣不會造成你們修道路上的障礙。","s":"師尊叮嚀慈語　第 062 則","d":1},{"t":"自我放下減少無畏困擾，莫讓感覺的情緣毀於一旦。","s":"師尊叮嚀慈語　第 064 則","d":1},{"t":"修道人要隨時放身內身外、心內心外罣礙，才會自在瀟洒。","s":"師尊叮嚀慈語　第 072 則","d":1},{"t":"莫經過了數十年的修辦道，只有財富上、名聞上增加，而自性智慧卻依然無法增上，那永遠只是福德而已，這點末法眾生可千萬要識透。","s":"師尊叮嚀慈語　第 029 則","d":1},{"t":"修道人在未了道之前，絕不可存著貪心妄想或肯定自己的功德成就，一念誤即著魔道圈套。","s":"師尊叮嚀慈語　第 053 則","d":1},{"t":"如果在修辦的路上，沒有那麼多的考驗與人事困挫，又如何培養厚德與提昇心性呢？希望徒兒能明白體會，方不會逆境裡生出埋怨、煩惱，反而更造沉淪。","s":"師尊叮嚀慈語　第 059 則","d":2},{"t":"三清的戒律定要遵守，公私分明，莫佔眾生的便宜。","s":"師尊叮嚀慈語　第 068 則","d":1},{"t":"老老實實的人才，本本份份的修道，那才是上天最鍾愛的。","s":"師尊叮嚀慈語　第 074 則","d":1}],"merit":[{"t":"如果白陽道場的每一位徒兒，都能為眾生祈福，都能為化劫息考而叩頭，善念的凝聚，一定能將人間的劫、考消減到最低點！則上天也定然為你們延長辦道的歲月。","s":"師尊叮嚀慈語　第 009 則","m":20},{"t":"多用心念去迴向世界中，此時猶未得渡的苦難眾生，為他們祈禱能早遇善因緣而得以修道成道；或祝福他們縱不能於今生今世得渡，也期望能在下一元會能得道、成道了苦。","s":"師尊叮嚀慈語　第 031 則","m":20},{"t":"多讀聖賢的書典，可以溫故知新中明白一以貫之的妙理，由此體會聖賢教化的苦心。","s":"師尊叮嚀慈語　第 034 則","m":10},{"t":"修道人要熟練所有的佛規禮節，這是修道的必備功課。","s":"師尊叮嚀慈語　第 075 則","m":10},{"t":"在整個修道過程中，用、捨、行、藏要能相互兼顧，以外王的事功，去開創四方，這是辦有形的道務；以內聖的德業，來提昇心性，這是辦無形的道務，方能有所成就。","s":"師尊叮嚀慈語　第 030 則","m":30},{"t":"成全道親要注意因材施教，引導大家發揮天心天性，以認理修道為切要。","s":"師尊叮嚀慈語　第 036 則","m":10},{"t":"依從德性、遵重誡命、道親間相互諫勉、相互提攜、共修共辦、發揮彌勒大家庭的宗風。","s":"師尊叮嚀慈語　第 042 則","m":20},{"t":"老師的心累了，誰能體會呢？誰能分擔呢？期望你們進而能辦、退而能修，就像為師所言：修道修心、辦道盡心、修己救人，可一定要有始有終。","s":"師尊叮嚀慈語　第 052 則","m":20},{"t":"此刻的天時是那麼的危急，眾生都處在大災難中，豈可不好好把握時間去盡心修辦！那裡還有時間去批評事的是非呢？你們有多少光陰能浪費啊！","s":"師尊叮嚀慈語　第 057 則","m":20},{"t":"學會做濁世中的一道清流，風雨暗夜裡的一支燭光。","s":"師尊叮嚀慈語　第 073 則","m":30,"scene":"candle"},{"t":"修道人於末法時期，要發大愿心。讓自己的心，提昇到與十方諸佛菩薩的心一同，否則只圖此生此世之了脫，何以契入真理法海？","s":"師尊叮嚀慈語　第 010 則","m":10},{"t":"不要執著流年的批算，不要頹喪環境的逆流。當你發大愿、立大志與佛菩薩心同共鳴時，則一念可超三千，直出生死之途，十方眾生也因你一念的真誠，而攝受在這種鳴響裡，那真是值得慶幸啊！","s":"師尊叮嚀慈語　第 025 則","m":30}],"recite":[{"t":"一入耳根，永為道種。","s":"","d":1,"m":10},{"t":"少說仙佛理，多效聖賢行。","s":"（張老前人）","d":1,"m":10},{"t":"憐其同類，勉力而為。","s":"（張老前人）","d":1,"m":10},{"t":"修道是本份，辦道是使命。","s":"《陳德陽前人慈語》","d":1,"m":10},{"t":"內功的修持，必須寄託在外功的行持上。","s":"（天惠 陳老點傳師）","d":1,"m":10},{"t":"二六時中，起心動念、行事作為，勿昧良心；閒時多多去守玄。","s":"〈師尊良心經〉","d":1,"m":10},{"t":"回天的五個條件：德性、戒律、心念、火候、愿行。","s":"〈活佛師尊慈訓〉","d":1,"m":10},{"t":"真修真辦終身不退者，定是寸功不昧，必然回歸天國。","s":"〈活佛師尊慈訓〉","d":1,"m":10},{"t":"貪多慾則施捨難，妄想慾則明理難，\n口腹慾則齋戒難，多利慾則發心難。","s":"〈活佛師尊慈訓〉","d":1,"m":10},{"t":"能修不能辦，悔憾搖頭嘆，\n不修只是辦，魔障多牽絆，\n不修又不辦，生命恐黑暗，\n能修又能辦，方稱英賢漢。","s":"（活佛師尊）","d":1,"m":10},{"t":"道在聖傳修在己，德由人積命由天。","s":"（濟公活佛慈語）","d":1,"m":10},{"t":"我們是修消冤解孽的道，而不是修無病無考的道。\n我們是修智慧覺照的道，而不是修一路順風的道。\n我們是修明理通達的道，而不是修有求必應的道。\n我們是修了劫歸鄉的道，而不是修躲災避難的道。\n我們是修超生了死的道，而不是修永遠不死的道。","s":"〈濟公活佛聖訓〉","d":1,"m":10}],"life":[{"k":"生","h":"家中有喜事","t":"家裡有值得慶祝的好消息，大家都歡喜。","a":150,"good":true},{"k":"職","h":"被誤會","t":"工作上被人誤會，心裡有些委屈。","a":0,"good":false},{"k":"老","h":"長輩需要多陪伴","t":"長輩需要更多的陪伴與關心。","a":-50,"good":false},{"k":"病","h":"健檢一切無礙","t":"健康檢查結果良好，身體沒有大礙。","a":100,"good":true},{"k":"生","h":"孩子有好表現","t":"孩子在學校或生活上有進步，受到稱讚。","a":50,"good":true},{"k":"老","h":"長輩需要就醫","t":"長輩身體不舒服，需要陪同就醫。","a":-100,"good":false},{"k":"職","h":"貴人相助","t":"工作上遇到肯幫忙的人，事情順利許多。","a":100,"good":true},{"k":"老","h":"長輩身體硬朗","t":"長輩精神很好，全家平安團圓。","a":50,"good":true},{"k":"病","h":"身體出現警訊","t":"身體發出了警訊，需要好好休養與治療。","a":-200,"good":false},{"k":"職","h":"房租調漲","t":"生活開銷增加，房租調漲了。","a":-100,"good":false},{"k":"生","h":"家中有突發狀況","t":"家裡出了突發的狀況，需要立刻處理。","a":-100,"good":false},{"k":"老","h":"長輩關心塞紅包","t":"長輩惦記著您，塞了個紅包給您。","a":100,"good":true},{"k":"病","h":"長期熬夜身體疲憊","t":"作息不正常，身體開始吃不消。","a":-100,"good":false},{"k":"職","h":"面試錄取或考試通過","t":"努力有了成果，通過了面試或考試。","a":100,"good":true},{"k":"生","h":"孩子需要多費心","t":"孩子的狀況需要您多花心思與時間。","a":-50,"good":false},{"k":"病","h":"規律運動體力變好","t":"持續運動，體力和精神都變好了。","a":50,"good":true},{"k":"職","h":"工作順利加薪","t":"工作表現受到肯定，獲得加薪。","a":150,"good":true},{"k":"生","h":"家人意見不合","t":"家人之間意見不同，氣氛有點僵。","a":0,"good":false},{"k":"病","h":"小病痊癒神清氣爽","t":"小小的不舒服好了，整個人輕鬆許多。","a":50,"good":true},{"k":"病","h":"家人需要照顧","t":"家人身體不適，需要您照顧。","a":-100,"good":false},{"k":"職","h":"工作出現變動","t":"工作上出現變動，需要重新調整。","a":-150,"good":false},{"k":"老","h":"父母生活安穩","t":"父母的生活安穩自在，您可以放心。","a":50,"good":true},{"k":"老","h":"長輩需要照顧","t":"家中長輩需要多一些照顧與陪伴。","a":-150,"good":false},{"k":"生","h":"家中添了新氣象","t":"家中多了新氣象，日子更熱鬧。","a":100,"good":true}]};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),wait=m=>FAST?Promise.resolve():new Promise(r=>setTimeout(r,m));
+let FAST=false;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL=['#e9804d','#4f86d9','#3fa36c','#9a7be0','#d9527f','#c99a1e'];
+// 角色卡：起始脾氣毛病 t、外功 m（想調整難度改這裡）
+const ROLE=[{n:'學生',t:6,m:120},{n:'上班族',t:8,m:140},{n:'老師',t:7,m:130},{n:'廚師',t:9,m:150},{n:'農夫',t:7,m:130},{n:'護理師',t:8,m:140},{n:'音樂人',t:9,m:150},{n:'店長',t:10,m:160}];
+// 規則數字
+const R={cash:300,pay:200,tao:100,give:50,laps:3,min:60,goal:300,mid:200,table:250};
+const N={start:['起點','領薪水'],life:['人生','事件牌'],self:['修己','慈語牌'],tao:['求道','機會'],merit:['行功','慈語牌'],recite:['記誦','慈語牌'],wu:['無常','降臨']};
+const B='start life self tao merit recite wu self life merit tao recite life wu tao merit self life recite wu self merit life tao self recite merit wu'.split(' ');
+const INFO={start:'每經過起點一次，領薪水 '+R.pay+' 元，先還欠款。',life:'抽一張人生事件牌，金額照辦，再選怎麼面對。',self:'翻修己牌，大聲念慈語。脾氣毛病 -1 或 -2。',tao:'付 '+R.tao+' 元功德費求道，得 2 張免死金牌。每人一次。',merit:'翻行功牌，大聲念慈語。外功 +10 到 +30。',recite:'大聲念出，全桌跟著複誦。脾氣毛病 -1、外功 +10。',wu:'存款歸零，回到起點。交一張免死金牌，可留下一半。'};
+const xy=i=>i<7?[0,6-i]:i<15?[i-6,0]:i<21?[8,i-14]:[28-i,6];
+const pawn=c=>`<svg viewBox="0 0 60 68" aria-hidden="true"><path d="M14 40Q30 30 46 40L52 64Q30 70 8 64Z" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M14 41Q30 50 46 41L44 48Q30 55 16 48Z" fill="#fff1cf"/><circle cx="30" cy="24" r="18" fill="#f6cba9" stroke="#fff" stroke-width="3"/><path d="M12 24Q10 5 30 5Q50 5 48 24Q40 13 30 14Q20 13 12 24Z" fill="#4a3540"/><path d="M29 6Q30 0 37 1L34 7Z" fill="#4a3540"/><circle cx="23" cy="26" r="2.3" fill="#3a2b36"/><circle cx="37" cy="26" r="2.3" fill="#3a2b36"/><path d="M26 33q4 3 8 0" stroke="#a5483c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+let G=null,names=['玩家一','玩家二'],mute=false,AC;
+const store={get(){try{return JSON.parse(localStorage.getItem('huixiang1'))}catch(e){return null}},set(v){try{v?localStorage.setItem('huixiang1',JSON.stringify(v)):localStorage.removeItem('huixiang1')}catch(e){}}};
+// 聲音
+function tone(fs,d=.16,ty='sine',v=.12){if(mute||FAST)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();if(AC.state==='suspended')AC.resume();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*d;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d*3)})}catch(e){}}
+const S={step:()=>tone([520],.06),roll:()=>tone([300,380,330,420],.07,'triangle'),good:()=>tone([523,659,784]),card:()=>tone([440,587],.1),tao:()=>tone([523,659,784,1047,1319],.17),wu:()=>tone([330,294,247,196],.34,'sine',.16)};
+// 粒子
+let fx=[],fxk=null,raf=0;const cv=$('#fx'),cx=cv.getContext('2d');
+function particles(k){fxk=k;fx=[];cancelAnimationFrame(raf);cx.clearRect(0,0,cv.width,cv.height);if(!k||RM||FAST)return;cv.width=innerWidth;cv.height=innerHeight;
+ const c={self:['#ffffffcc'],merit:['#fff6a0','#ffffff'],recite:['#ffe27a','#b7f09a','#fff'],good:['#ffc4cf','#fff','#ffe27a'],bad:['#dfe8fa88'],home:['#ffe9a0'],party:['#ff8a1f','#ffd34d','#7d8bf0','#b9f268','#ff8fa3','#fff']}[k];if(!c)return;
+ const n=k==='party'?140:k==='bad'?90:34;for(let i=0;i<n;i++)fx.push({x:Math.random()*cv.width,y:Math.random()*cv.height-(k==='party'?cv.height:0),s:3+Math.random()*6,p:Math.random()*7,c:c[i%c.length],v:k==='bad'?9+Math.random()*5:k==='party'?2.5+Math.random()*3:k==='self'||k==='home'||k==='merit'?-.3-Math.random()*.5:.7+Math.random()});
+ (function f(t){cx.clearRect(0,0,cv.width,cv.height);for(const q of fx){q.y+=q.v;if(k==='bad'){q.x-=2.4}else q.x+=Math.sin(t/700+q.p)*.8;if(q.y>cv.height+12){if(k==='party')continue;q.y=-10;q.x=Math.random()*cv.width*1.2}if(q.y<-12&&q.v<0)q.y=cv.height+10;if(k==='bad'&&q.x<0)q.x=cv.width;
+  cx.fillStyle=q.c;cx.strokeStyle=q.c;cx.beginPath();if(k==='bad'){cx.lineWidth=1.6;cx.moveTo(q.x,q.y);cx.lineTo(q.x-5,q.y+22);cx.stroke()}else if(q.v<0){cx.globalAlpha=.45+.45*Math.sin(t/500+q.p);cx.arc(q.x,q.y,q.s*.6,0,7);cx.fill();cx.globalAlpha=1}else{cx.ellipse(q.x,q.y,q.s,q.s*.55,t/600+q.p,0,7);cx.fill()}}raf=requestAnimationFrame(f)})(0)}
+// 情境頁：回傳選到的值
+const VID={tao:'qiudao',wu:'wuchang',candle:'candle'};
+function scene(bg,html,opts,o={}){return new Promise(res=>{const sc=$('#sc'),v=VID[bg],f=v||bg;
+ sc.innerHTML=(v&&!RM?`<video class="bg" src="assets/${v}.mp4" poster="assets/${v}.jpg" autoplay muted loop playsinline aria-hidden="true"></video>`:`<img class="bg" src="assets/${f}.jpg" alt="">`)+`<div class="card" tabindex="-1">${html}<div class="ch ${opts.length<2?'one':''}">${opts.map((x,i)=>`<button class="b ${x.c||(i?'l':'')}" data-i="${i}" ${x.off?'disabled':''}>${x.t}${x.d?`<small>${x.d}</small>`:''}</button>`).join('')}</div></div>`;
+ sc.className=bg==='candle'?'candle':'';sc.insertBefore(cv,sc.lastElementChild);const vd=sc.querySelector('video');if(vd){vd.muted=true;vd.play&&vd.play().catch(()=>{})}particles(o.fx||bg);
+ const c=sc.querySelector('.card');c.scrollTop=0;c.focus({preventScroll:true});
+ const pick=i=>{sc.onclick=null;if(!o.keep){sc.classList.add('hide');sc.innerHTML='';particles(null)}res(opts[i].v)};
+ sc.onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)pick(+b.dataset.i)};if(window.AUTO)window.AUTO(opts,pick,html)})}
+const tag=(k,t)=>`<span class="tag ${k}"${k==='life'?' style="box-shadow:inset 0 0 0 2px #1b214533"':''}>${t}</span>`;
+const fmt=n=>Number.isInteger(n)?n:n.toFixed(1),sg=n=>(n>0?'+':'')+fmt(n);
+// 規則
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function draw(k){if(!G.deck[k]||!G.deck[k].length)G.deck[k]=shuf(D[k].map((_,i)=>i));return G.deck[k].pop()}
+const log=t=>{G.log.unshift(t);G.log.length=Math.min(G.log.length,6)};
+const addT=(p,n)=>{p.temper=Math.max(0,p.temper+n)},addM=(p,n)=>{p.merit+=n};
+const debt=p=>p.debts.reduce((s,d)=>s+d.a,0);
+function owe(p,to,a){const d=p.debts.find(d=>d.to===to);d?d.a+=a:p.debts.push({to,a})}
+function pay(p,a){const c=Math.min(p.money,a);p.money-=c;if(a>c)owe(p,'bank',a-c);return a-c}
+function salary(p){let m=R.pay,msg=[];p.debts.sort((a,b)=>(a.to==='bank')-(b.to==='bank'));for(const d of p.debts){const x=Math.min(m,d.a);d.a-=x;m-=x;if(x){if(d.to!=='bank')G.ps[d.to].money+=x;msg.push(`還${d.to==='bank'?'銀行':G.ps[d.to].n} ${x} 元`)}}p.debts=p.debts.filter(d=>d.a>0);p.money+=m;return msg.join('、')}
+async function dice(label,host){ // label 有值＝情境頁裡擲骰
+ const n=1+(Math.random()*6|0);return n}
+function face(el,n){const m={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];el.innerHTML=[...Array(9)].map((_,i)=>`<span class="${m.includes(i)?'p':''}"></span>`).join('');el.setAttribute('aria-label','骰子 '+n+' 點')}
+async function spin(el,n){S.roll();if(!FAST){el.classList.add('r');for(let i=0;i<7;i++){face(el,1+(Math.random()*6|0));await wait(80)}el.classList.remove('r')}face(el,n)}
+async function word(p,k){const i=draw(k),c=D[k][i],nm={self:'修己牌',merit:'行功牌',recite:'記誦牌'}[k],bg=c.scene||k;S.card();
+ const eff=[c.d?`脾氣毛病 -${c.d}`:'',c.m?`外功 +${c.m}`:''].filter(Boolean).join('　');const L=c.t.length,body=`${tag(k,nm)}<div class="q ${L>95?'s':L>52?'m':''}">${esc(c.t)}</div><div class="d">${esc(c.s)}</div><div class="e ${k}">${eff}</div>`;
+ p.cards.push([k,i]);let r=1;
+ if(k==='recite')await scene(bg,body+`<div class="d">請${esc(p.n)}大聲念出，全桌跟著複誦一次。</div>`,[{t:'念完了，領取',v:1,c:'g'}]);
+ else{const a=await scene(bg,body+`<div class="d">請${esc(p.n)}大聲念出慈語，念完問問自己：做到了嗎？</div>`,[{t:'做到了',d:'領全額',v:1,c:'g'},{t:'還在努力',d:'擲骰，4 以上領一半',v:0}]);
+  if(!a){const n=await dice();r=n>=4?.5:0;S.roll();await scene(bg,`${tag(k,nm)}<div class="die" id="d2" style="margin:10px 0 18px"></div><h3>${r?'有在努力，領一半':'這次先不領'}</h3><div class="d">${r?'擲出 '+n+'，繼續加油。':'擲出 '+n+'，把這句慈語帶著，下次再來。'}</div>`,[{t:'好',v:1,c:'g'}],{dice:n})}}
+ if(c.d)addT(p,-c.d*r);if(c.m)addM(p,c.m*r);
+ const got=[c.d&&r?`脾氣毛病 ${sg(-c.d*r)}`:'',c.m&&r?`外功 ${sg(c.m*r)}`:''].filter(Boolean).join('、')||'沒有領取';log(`${p.n}念了${nm}：${got}`);if(r)S.good();show()}
+async function tao(p){const t=tag('tao','求道機會');if(p.tao){await scene('tao',`${t}<h3>${esc(p.n)}已經求道</h3><div class="d">每人只能求道一次。珍惜這份因緣，繼續往前走。</div>`,[{t:'繼續',v:1,c:'o'}]);log(`${p.n}經過求道的門`);return}
+ const need=Math.max(0,R.tao-p.money),me=G.ps.indexOf(p);const lend=need?G.ps.map((q,i)=>({q,i})).filter(x=>x.i!==me&&x.q.money>=need):[];
+ const op=need?lend.map(x=>({t:`向${esc(x.q.n)}借 ${need} 元求道`,d:`請先問過${esc(x.q.n)}。借出者外功 +10，領薪水時先還`,v:x.i})):[{t:`付 ${R.tao} 元，求道`,v:-1,c:'o'}];op.push({t:'這次先不求',v:-2,c:op.length?'l':'o'});
+ const a=await scene('tao',`${t}<h3>今世能求道，<br>是三世有修。</h3><div class="d">功德費 ${R.tao} 元，你有 ${p.money} 元。${need&&!lend.length?'目前沒有人借得出來，下次再來。':''}</div>`,op);
+ if(a===-2){log(`${p.n}這次沒有求道`);return}
+ if(a>=0){const q=G.ps[a];q.money-=need;p.money+=need;owe(p,a,need);addM(q,10)}p.money-=R.tao;p.tao=true;p.medals+=2;S.tao();show();
+ await scene('tao',`${t}<h3>恭喜${esc(p.n)}求道！</h3><div class="d">請全場大聲恭喜。\n領 2 張免死金牌，結算時外功再加 30。</div>`,[{t:'恭喜恭喜',v:1,c:'o'}],{fx:'party'});log(`${p.n}求道了，領 2 張免死金牌`);show()}
+async function wu(p){S.wu();const h=Math.floor(p.money/2/50)*50;const op=[{t:'放下，重新出發',d:`存款 ${p.money} 元歸零`,v:0}];if(p.medals&&p.money)op.push({t:'交一張免死金牌',d:`存款留下 ${h} 元，還有 ${p.medals} 張`,v:1,c:'o'});
+ const a=await scene('wu',`${tag('wu','無常降臨')}<h3>如果，<br>只是如果…</h3><div class="d">歸天。存款歸零，回到起點。\n脾氣毛病和外功不變${debt(p)?'，欠款仍要還':''}。</div>`,op);
+ if(a){p.medals--;p.money=h}else p.money=0;p.pos=0;log(`無常降臨，${p.n}回到起點${a?`，留下 ${h} 元`:''}`);show()}
+async function life(p){const c=D.life[draw('life')],me=G.ps.indexOf(p);S.card();const bg=c.good?'good':'bad';let short=0;
+ const head=`${tag('life',(c.good?'順境':'逆境')+'・'+c.k)}<h3>${esc(c.h)}</h3><div class="d">${esc(c.t)}</div><div class="e" style="background:${c.a<0?'#ffd3c7':'#ffe08a'}">${c.a?sg(c.a)+' 元':'金額 0'}</div>`;
+ if(c.a>0)p.money+=c.a;else if(c.a<0)short=pay(p,-c.a);show();const note=short?`<div class="d">錢不夠，${short} 元先記欠款，領薪水時再還。</div>`:'';
+ if(c.good){const a=await scene(bg,head,[{t:`回饋 ${R.give} 元`,d:'抽一張行功牌',v:1,c:'g',off:p.money<R.give},{t:'不回饋',d:'沒有其他影響',v:0}]);log(`${p.n}：${c.h}${c.a?' '+sg(c.a)+' 元':''}`);if(a){p.money-=R.give;show();await word(p,'merit')}return}
+ const op=[{t:'面對',d:'抽一張修己牌',v:'f',c:'g'},{t:'抱怨',d:'脾氣毛病 +1',v:'c'},{t:'跳過',d:p.medals?`交一張免死金牌，還有 ${p.medals} 張`:'沒有免死金牌，停一回合',v:'s'}];
+ const mates=G.ps.map((q,i)=>({q,i})).filter(x=>x.i!==me&&x.q.money>=R.give);if(mates.length)op.push({t:'請同桌陪伴',d:`陪伴的人付 ${R.give} 元，外功 +10`,v:'w'});
+ const a=await scene(bg,head+note,op);let m='';
+ if(a==='f'){log(`${p.n}面對「${c.h}」`);await word(p,'self')}
+ else if(a==='c'){addT(p,1);log(`${p.n}抱怨「${c.h}」，脾氣毛病 +1`)}
+ else if(a==='s'){if(p.medals){p.medals--;log(`${p.n}用金牌跳過「${c.h}」`)}else{p.skip=true;log(`${p.n}跳過「${c.h}」，下回合停一次`)}}
+ else{const i=await scene(bg,`${tag('life','逆境陪伴')}<h3>誰願意陪${esc(p.n)}一程？</h3><div class="d">付 ${R.give} 元，外功 +10。</div>`,[...mates.map(x=>({t:esc(x.q.n),d:`存款 ${x.q.money} 元`,v:x.i,c:'g'})),{t:'沒有人方便，自己面對',v:-1,c:'l'}]);
+  if(i<0){await word(p,'self')}else{const q=G.ps[i];q.money-=R.give;addM(q,10);log(`${q.n}陪伴${p.n}，外功 +10`);S.good()}}show()}
+async function move(p,n){$('#act').innerHTML='';for(let i=0;i<n;i++){p.pos=(p.pos+1)%28;S.step();show();await wait(300);if(!p.pos){p.laps++;const m=salary(p);log(`${p.n}走完第 ${p.laps} 圈，領薪水 ${R.pay} 元${m?'，'+m:''}`);let g='';if(p.laps===2&&p.medals){g=`\n第二圈走完，回收 ${p.medals} 張免死金牌。`;p.medals=0}S.good();show();
+   if(p.laps>=R.laps)return true;await scene('good',`${tag('start','回到起點')}<h3>${esc(p.n)}走完第 ${p.laps} 圈</h3><div class="d">領薪水 ${R.pay} 元${m?'，'+m:''}。${g}</div>`,[{t:'繼續往前',v:1,c:'g'}])}}return false}
+async function turn(){const p=G.ps[G.turn];G.T=(G.T||0)+1;G.cur=null;show();FAST||store.set(G);
+ if(p.skip){p.skip=false;await scene('bad',`${tag('life','休息一回合')}<h3>${esc(p.n)}先停一停</h3><div class="d">上次跳過了人生事件，這回合休息。</div>`,[{t:'知道了',v:1}]);return next()}
+ const n=await rollUI(p);if(!G)return;if(await move(p,n))return finish(`${p.n}走完第三圈`);
+ const k=B[p.pos];await wait(260);if(k==='tao')await tao(p);else if(k==='wu')await wu(p);else if(k==='life')await life(p);else if(k!=='start')await word(p,k);next()}
+function rollUI(p){return new Promise(res=>{$('#who').innerHTML=`輪到 <span style="color:${p.c};filter:brightness(.78)">${esc(p.n)}</span>`;$('#hint').textContent=`在第 ${p.pos+1} 格，第 ${Math.min(p.laps+1,3)} 圈`;
+ const A=$('#act');A.innerHTML='<button class="b o" id="rb">擲骰</button><button class="lk" id="rr">用實體骰子</button>';let done=false;
+ const go=async n=>{if(done)return;done=true;A.innerHTML='';await spin($('#die'),n);$('#hint').textContent=`${n} 點，走到第 ${(p.pos+n)%28+1} 格`;await wait(450);res(n)};
+ $('#rb').onclick=async()=>go(await dice());$('#rr').onclick=()=>{A.innerHTML=[1,2,3,4,5,6].map(i=>`<button class="b l" style="padding:8px 0;width:48px" data-n="${i}">${i}</button>`).join('');$('#hint').textContent='擲出幾點？';A.onclick=e=>{const n=+e.target.dataset.n;if(n){A.onclick=null;go(n)}}};
+ if(!FAST)$('#rb').focus({preventScroll:true});if(window.AUTO)go(1+(Math.random()*6|0))})}
+function next(){if(!G||G.over)return;if(G.sec>=R.min*60)return finish('時間滿 1 小時');G.turn=(G.turn+1)%G.ps.length;FAST?Promise.resolve().then(turn):turn()}
+function grade(p){const m=p.merit+(p.tao?30:0),a=p.temper<=0,b=m>=R.goal;return{m,g:a&&b?'回鄉':a||b||m>=R.mid?'在路上':'再接再厲'}}
+async function finish(why){G.over=true;store.set(null);show();const r=G.ps.map(p=>({p,...grade(p)})),sum=r.reduce((s,x)=>s+x.m,0),need=G.ps.length*R.table,ok=sum>=need;G.res=r;S.tao();
+ for(;;){const a=await scene('home',`${tag('start','結算')}<h3>${ok?'同桌共修，全桌圓滿':'這一趟，辛苦了'}</h3><div class="d">${esc(why)}。全桌外功 ${fmt(sum)}，圓滿是 ${need}。存款不計分。</div><div class="rs">${r.map(x=>`<div>${pawn(x.p.c)}<span>${esc(x.p.n)}<small>脾氣毛病 ${fmt(x.p.temper)}，外功 ${fmt(x.m)}${x.p.tao?'（含求道 +30）':''}</small></span><strong>${x.g}</strong></div>`).join('')}</div><div class="d">回鄉：脾氣毛病 0，且外功 300 以上。\n在路上：達成一項，或外功 200 以上。</div>`,[{t:'一起看抽到的慈語',v:1,c:'g'},{t:'再玩一次',v:0}],{fx:ok||r.some(x=>x.g==='回鄉')?'party':'home'});
+  if(!a)break;await scene('home',`<h3>抽到的慈語</h3>${G.ps.map((p,i)=>`<div class="d">${esc(p.n)}</div>${cards(p)}`).join('')}`,[{t:'回結算',v:1,c:'g'}])}
+ G=null;$('#game').classList.add('hide');$('#home').classList.remove('hide');home()}
+const cards=p=>`<div class="list">${[...new Set(p.cards.map(x=>x.join()))].map(s=>{const[k,i]=s.split(','),c=D[k][i];return`<div>${esc(c.t)}${c.s?`<br><small style="color:var(--sub)">${esc(c.s)}</small>`:''}</div>`}).join('')||'<div>還沒有抽到慈語。</div>'}</div>`;
+// 畫面
+const cells=[];B.forEach((k,i)=>{const b=document.createElement('button'),[x,y]=xy(i);b.className='c '+k;b.style.gridArea=`${y+1}/${x+1}`;b.innerHTML=`<i>${i+1}</i>${N[k][0]}<small>${N[k][1]}</small>`;b.setAttribute('aria-label',`第 ${i+1} 格 ${N[k].join('')}`);b.onclick=()=>{if(!$('#sc').classList.contains('hide'))return;scene({start:'good',life:'good'}[k]||k,`${tag(k,`第 ${i+1} 格`)}<h3>${N[k].join('')}</h3><div class="d">${INFO[k]}</div>`,[{t:'關閉',v:1}])};$('#board').append(b);cells.push(b)});
+const tks=[];
+function show(){if(FAST||!G)return;const me=G.ps[G.turn];cells.forEach((c,i)=>c.classList.toggle('on',i===me.pos));
+ G.ps.forEach((p,i)=>{let t=tks[i];if(!t){t=tks[i]=document.createElement('div');$('#board').append(t)}t.className='tk'+(p===me&&!G.over?' me':'');if(t.dataset.c!==p.c){t.dataset.c=p.c;t.innerHTML=pawn(p.c)}
+  const mates=G.ps.filter(q=>q.pos===p.pos),j=mates.indexOf(p),n=mates.length,[x,y]=xy(p.pos),w=t.offsetWidth/$('#board').offsetWidth*100||5.6;t.style.left=`${(x+(n>1?.5:.72))/9*100-w/2+(n>1?(j-(n-1)/2)*Math.min(3.4,8/n):0)}%`;t.style.top=`${(y+.5)/7*100-(n>3&&j%2?4:0)-2}%`;t.style.zIndex=p===me?9:5});
+ $('#ps').innerHTML=G.ps.map((p,i)=>`<div class="p1 ${p===me?'on':''}" style="--pc:${p.c};margin-bottom:10px"><div class="ph">${pawn(p.c)}<b>${esc(p.n)}</b><span>${p.role}・第 ${Math.min(p.laps+1,3)} 圈</span></div><div class="bar">脾氣毛病<div><u style="width:${Math.min(100,p.temper*10)}%;background:#ff8f6b"></u></div><em>${fmt(p.temper)}</em></div><div class="bar">外功<div><u style="width:${Math.min(100,p.merit/3)}%;background:#6cc644"></u></div><em>${fmt(p.merit)}</em></div><div class="tg"><span>存款 ${p.money}</span>${debt(p)?`<span class="debt">欠款 ${debt(p)}</span>`:''}${p.tao?'<span>已求道</span>':''}${p.medals?`<span class="gold">免死金牌 ${p.medals}</span>`:''}${p.skip?'<span>下回合休息</span>':''}<button data-p="${i}">慈語 ${p.cards.length}</button></div></div>`).join('');
+ $('#log').innerHTML=G.log.map(esc).join('<br>')||'從起點出發。'}
+$('#ps').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&$('#sc').classList.contains('hide')){const p=G.ps[b.dataset.p];scene('recite',`<h3>${esc(p.n)}的慈語</h3>${cards(p)}`,[{t:'關閉',v:1}])}};
+const RULE=`<h3>怎麼玩</h3><div class="d">目標：脾氣毛病降到 0，外功增加到 300。</div><table><tr><td>輪流擲骰</td><td>順時針前進。每經過起點領薪水 ${R.pay} 元，先還欠款。</td></tr><tr><td>修己・行功</td><td>大聲念慈語，再自問做到了嗎。做到領全額；還在努力就擲骰，4 以上領一半。</td></tr><tr><td>記誦</td><td>念出來，全桌跟著複誦。</td></tr><tr><td>求道</td><td>功德費 ${R.tao} 元，可向同桌借。得 2 張免死金牌，結算外功 +30。每人一次。</td></tr><tr><td>人生</td><td>順境可付 ${R.give} 元回饋，抽行功牌。逆境可面對、抱怨、跳過，或請同桌陪伴。</td></tr><tr><td>無常</td><td>存款歸零，回到起點。交一張免死金牌，可留一半。</td></tr><tr><td>免死金牌</td><td>也能跳過一次逆境。不能轉讓，第二圈走完回收。</td></tr><tr><td>結束</td><td>有人走完第三圈，或滿 1 小時。全桌外功達到人數 × ${R.table}，就是同桌共修圓滿。</td></tr></table>`;
+const how=()=>{if($('#sc').classList.contains('hide'))scene('merit',RULE,[{t:'知道了',v:1,c:'g'}])};$('#how').onclick=$('#how0').onclick=how;
+const sl=()=>{$('#snd').textContent=mute?'聲音關':'聲音開'};$('#snd').onclick=()=>{mute=!mute;sl();S.card()};sl();
+$('#quit').onclick=async()=>{if(!G||!$('#sc').classList.contains('hide')||!$('#rb')&&!document.querySelector('#act [data-n]'))return;const a=await scene('home','<h3>要結束這一局嗎？</h3>',[{t:'繼續玩',v:0,c:'g'},{t:'現在結算',v:1}]);if(a)finish('提早結束')};
+setInterval(()=>{if(G&&!G.over&&!document.hidden){G.sec++;const m=Math.max(0,Math.ceil(R.min-G.sec/60));$('#tm').textContent=m?`剩 ${m} 分`:'時間到'}},1000);
+function home(){const s=store.get();$('#cont').classList.toggle('hide',!s);$('#pls').innerHTML=names.map((n,i)=>`<div class="pl">${pawn(COL[i])}<input maxlength="8" value="${esc(n)}" aria-label="第 ${i+1} 位玩家名字" data-k="${i}">${names.length>1?`<button data-x="${i}" aria-label="移除 ${esc(n)}">×</button>`:''}</div>`).join('');$('#add').disabled=names.length>5}
+$('#pls').oninput=e=>{names[e.target.dataset.k]=e.target.value};$('#pls').onclick=e=>{const x=e.target.dataset.x;if(x!=null){names.splice(x,1);home()}};
+$('#add').onclick=()=>{names.push('玩家'+'一二三四五六'[names.length]);home()};
+function enter(){$('#home').classList.add('hide');$('#game').classList.remove('hide');tks.forEach(t=>t.remove());tks.length=0;face($('#die'),1);$('#tm').textContent=`剩 ${Math.max(0,Math.ceil(R.min-G.sec/60))} 分`;scrollTo(0,0);show();requestAnimationFrame(show)}
+function fresh(ns){const rs=shuf([...ROLE]);return{ps:ns.map((n,i)=>({n:(n||'').trim()||'玩家'+'一二三四五六'[i],c:COL[i],role:rs[i].n,temper:rs[i].t,merit:rs[i].m,money:R.cash,medals:0,tao:false,pos:0,laps:0,skip:false,debts:[],cards:[]})),turn:0,deck:{},sec:0,log:[],over:false}}
+$('#go').onclick=async()=>{G=fresh(names);enter();await scene('merit',`${tag('start','抽角色卡')}<h3>準備出發</h3><div class="d">每人起始存款 ${R.cash} 元。</div><div class="rs">${G.ps.map(p=>`<div>${pawn(p.c)}<span>${esc(p.n)}<small>脾氣毛病 ${p.temper}，外功 ${p.merit}</small></span><strong>${p.role}</strong></div>`).join('')}</div>`,[{t:'從起點出發',v:1,c:'o'}]);turn()};
+$('#cont').onclick=()=>{const s=store.get();if(s){G=s;enter();turn()}};
+addEventListener('resize',show);home();
+// 擲骰結果頁的骰面
+new MutationObserver(()=>{const d=$('#d2');if(d&&!d.innerHTML){const n=+($('#sc .d').textContent.match(/擲出 (\d)/)||[])[1];if(n)face(d,n)}}).observe($('#sc'),{childList:true});
+</script></body></html>
