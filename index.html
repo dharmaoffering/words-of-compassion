@@ -3,8 +3,8 @@
 <title>慈語回鄉路</title><meta name="description" content="擲骰、念慈語、降脾氣、立外功，一起走回家鄉。"><meta name="theme-color" content="#d6f1f4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23fdcfa6'/><path d='M22 52 50 26 78 52V80H22Z' fill='%23e9804d'/><path d='M42 80V60h16v20Z' fill='%23fff3b0'/></svg>">
 <style>
-@font-face{font-family:ZM;font-weight:900;src:url(assets/zenmaru.woff2) format("woff2");font-display:swap}
-@font-face{font-family:HN;font-weight:400 900;src:url(assets/goround.woff2) format("woff2");font-display:swap}
+@font-face{font-family:ZM;font-weight:900;src:url(assets/font-c.woff2) format("woff2");font-display:swap}
+@font-face{font-family:HN;font-weight:400 900;src:url(assets/font-d.woff2) format("woff2");font-display:swap}
 :root{--ink:#1b2145;--sub:#515a80;--bg:#d6f1f4;--self:#aab2f7;--merit:#b9f268;--recite:#8fdde6;--life:#fff;--tao:#fdc896;--wu:#1b2145;--start:#7d8bf0;--paper:#fffdf6}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
 body{font-family:ZM,HN,"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
@@ -28,17 +28,21 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.1}.pan p{color:var(--sub);font-s
 .c{position:relative;border-radius:14%/18%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0;font-size:clamp(13px,2.5cqw,32px);transition:transform .15s,box-shadow .15s}
 .c small{font-size:clamp(9px,1.05cqw,14px);opacity:.82}.c i{position:absolute;left:7%;top:4%;font-style:normal;font-size:clamp(9px,1cqw,13px);opacity:.6}
 .c.on{box-shadow:0 0 0 4px #ff8a1f;transform:scale(1.06);z-index:2}
+.l3{font-size:clamp(11px,2.3cqw,29px)}.way{background:#ffb36b}.fun{background:#fff0b3}.test{background:#ffc2b3}.dao{background:#c9ef8f}.joy{background:#ffdf7a}
+.inner{grid-template:repeat(5,1fr)/repeat(7,1fr)!important;background:#ffe3a0;border-radius:30px;padding:1%;gap:1.2%!important}.inner .c{border-radius:50%/48%;font-size:clamp(15px,3.1cqw,40px)}.inner .l3{font-size:clamp(13px,2.7cqw,34px)}.inner #mid{grid-area:2/2/5/7;background:#fff url(assets/house.jpg) 20% 60%/cover}.inner #mid:before{display:none}.inner .start{background:#ffa940}.inner .tk{width:7%}body.gold{background:#fff5d8}
+.story{background:#ff9fb0}.kd{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:22px;align-items:center}.kd img,.ks img{width:100%;border-radius:18px;display:block}.kd .bq{width:min(100%,38dvh,330px);border-radius:0;margin:8px auto}.kd h3{font-size:clamp(24px,2.6vw,40px)}.ks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.card .q.m{line-height:1.55}
+.em{font-size:clamp(44px,5vw,76px);line-height:1.1;margin-bottom:6px}
 .self{background:var(--self)}.merit{background:var(--merit)}.recite{background:var(--recite)}.life{background:var(--life)}.tao{background:var(--tao)}.wu{background:var(--wu);color:#fff}.start{background:var(--start)}
 #mid{grid-area:2/2/7/9;background:#fff url(assets/good.jpg) center bottom/cover;border-radius:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqh;text-align:center}
-#mid:before{content:"";position:absolute;inset:0;background:#fffdf6c9}#mid>*{position:relative}
-#mid h2{font-size:clamp(20px,5cqw,62px);line-height:1}#who{font-size:clamp(15px,2.4cqw,28px)}#hint{font-size:clamp(12px,1.5cqw,18px);color:var(--sub);min-height:1.4em}
+#mid:before{content:"";position:absolute;inset:0;background:#fffdf688}#mid>*{position:relative}
+#mid h2{font-size:clamp(20px,5cqw,62px);line-height:1}#who{background:#fffdf6;border-radius:99px;padding:.25em 1em;font-size:clamp(15px,2.4cqw,28px)}#hint{background:#fffdf6cc;border-radius:99px;padding:.1em 1em;font-size:clamp(12px,1.5cqw,18px);color:var(--sub);min-height:1.4em}
 .die{--s:clamp(46px,8.5cqw,96px);width:var(--s);aspect-ratio:1;background:#fff;border-radius:22%;box-shadow:0 5px 0 #c5cfe2,0 8px 18px #1b214533;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:calc(var(--s)*.13)}
 .die span{border-radius:50%;margin:10%}.die .p{background:var(--ink)}.die.r{animation:sh .18s infinite}@keyframes sh{50%{transform:rotate(18deg) scale(1.08)}75%{transform:rotate(-16deg)}}
-.mb{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#mid .b{font-size:clamp(15px,1.9cqw,22px)}.lk{background:none;text-decoration:underline;color:var(--sub);font-size:clamp(13px,1.3cqw,16px);min-height:44px;padding:0 8px}
+.mb{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#mid .b{font-size:clamp(15px,1.9cqw,22px)}.lk{background:#fffdf6cc;border-radius:99px;padding:0 14px!important;text-decoration:underline;color:var(--sub);font-size:clamp(13px,1.3cqw,16px);min-height:44px;padding:0 8px}
 .tk{position:absolute;width:5.6%;z-index:5;pointer-events:none;transition:left .28s,top .28s;filter:drop-shadow(0 2px 2px #0005)}.tk svg{display:block;width:100%}.tk.me svg{animation:hop .8s infinite}@keyframes hop{50%{transform:translateY(-12%)}}
 #side{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;padding:4px}
 .top{display:flex;gap:8px}.top button,.top span{flex:1;background:#fff;border-radius:99px;min-height:44px;font-size:15px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.p1{background:#fff;border-radius:20px;padding:12px 14px;border:4px solid transparent}.p1.on{border-color:var(--pc)}
+.p1{background:#fff;border-radius:20px;padding:12px 14px;border:4px solid transparent}.p1{margin-bottom:10px;cursor:pointer}.p1.on{border-color:var(--pc);cursor:default}.p1:not(.on):not(.open) :is(.bar,.tg){display:none}.p1:not(.on):not(.open){padding:7px 14px}
 .ph{display:flex;align-items:center;gap:8px;font-size:19px}.ph svg{width:30px;height:34px;flex:none}.ph b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ph span{font-size:13px;color:var(--sub);white-space:nowrap}
 .bar{display:grid;grid-template-columns:68px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin-top:7px}.bar div{height:12px;border-radius:9px;background:#e6ecf5;overflow:hidden}.bar u{display:block;height:100%;border-radius:9px;transition:width .6s}.bar em{font-style:normal;text-align:right;font-size:16px}
 .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;font-size:13px}.tg>*{background:#eef3f9;border-radius:99px;padding:5px 10px}.tg button{min-height:32px;text-decoration:underline}.tg .gold{background:#ffe08a}.tg .debt{background:#ffd3c7}
@@ -54,17 +58,17 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.1}.pan p{color:var(--sub);font-s
 .rs{display:grid;gap:10px;margin-top:14px}.rs>div{background:#eef6f8;border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;font-size:18px}.rs svg{width:36px}.rs small{display:block;color:var(--sub);font-size:14px}.rs strong{font-size:22px}
 .card table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}.card td{padding:8px;border-top:2px solid #e3eaf3;line-height:1.5;vertical-align:top}.card td:first-child{white-space:nowrap}
 @media (orientation:portrait){
- #game{height:auto;grid-template-columns:1fr;padding:8px;gap:10px}#bw{container-type:inline-size;height:auto}#board{width:100cqw;aspect-ratio:.98}.c{font-size:clamp(13px,4cqw,30px);border-radius:10px}.c small{display:none}.c i{font-size:9px}
+ #game{height:auto;grid-template-columns:1fr;padding:8px;gap:10px}#bw{container-type:inline-size;height:auto}#board{width:100cqw;aspect-ratio:.98}.c{font-size:clamp(13px,4cqw,30px);border-radius:10px}.l3{font-size:clamp(11px,3.1cqw,26px)}.inner .c{border-radius:20px;font-size:clamp(15px,4.6cqw,34px)}.inner .l3{font-size:clamp(13px,3.9cqw,30px)}.inner{border-radius:20px}.inner .tk{width:9.5%}.c small{display:none}.c i{font-size:9px}
  #mid{gap:8px;border-radius:18px}#mid h2{font-size:clamp(24px,7.5cqw,56px)}#who{font-size:clamp(17px,4.4cqw,28px)}#hint{font-size:14px;padding:0 8px}.die{--s:clamp(54px,15cqw,96px)}.tk{width:8%}
- #sc{align-items:flex-end;padding:10px}#sc .bg{height:62%;object-position:12% center}#sc.candle .bg{object-position:90% center}.card{width:100%;max-height:72dvh}#home{align-items:flex-end;justify-content:center;background:#2c4a66 url(assets/house.jpg) 11% top/auto 62dvh no-repeat}}
-@media (max-height:520px) and (orientation:landscape){#game{height:auto;grid-template-columns:minmax(0,1fr) 250px}#bw{container-type:inline-size;height:auto}#board{width:min(100cqw,calc((100dvh - 24px)*1.52))}#game{padding:8px;gap:10px}.c small{display:none}#hint{display:none}#mid{gap:4px}.card{width:60vw;padding:14px 20px;border-radius:20px}#sc{padding:10px}.card h3{font-size:25px}.card .q{font-size:21px}.card .q.m{font-size:18px}.card .q.s{font-size:15px}.card .d{font-size:15px;margin-top:4px}.card .e{margin-top:8px;padding:4px 16px;font-size:17px}.tag{margin-bottom:6px;font-size:14px;padding:3px 12px}.ch{margin-top:10px;gap:8px;flex-flow:row wrap}.ch .b{padding:7px 16px;font-size:16px;border-radius:16px;flex:1 1 40%}.ch.one .b{flex:none}.ch small{font-size:12px}.rs>div{padding:6px 12px}#home{padding:10px}.pan{padding:14px 20px}.pan p{font-size:14px;margin:4px 0 8px}h1{font-size:32px}.pl{margin-bottom:6px}.pl input{padding:6px 12px}.row{margin-top:8px}}
+ #sc{align-items:flex-end;padding:10px}#sc:has(.kd) .card{max-height:88dvh}.kd{grid-template-columns:1fr;gap:10px;justify-items:center;text-align:center}.kd img{width:min(74vw,42dvh)}.kd .bq{display:none}.ks{grid-template-columns:1fr 1fr}#sc .bg{height:62%;object-position:12% center}#sc.candle .bg{object-position:90% center}.card{width:100%;max-height:72dvh}#home{align-items:flex-end;justify-content:center;background:#2c4a66 url(assets/house.jpg) 11% top/auto 62dvh no-repeat}}
+@media (max-height:520px) and (orientation:landscape){#game{height:auto;grid-template-columns:minmax(0,1fr) 250px}#bw{container-type:inline-size;height:auto}#board{width:min(100cqw,calc((100dvh - 24px)*1.52))}#game{padding:8px;gap:10px;align-items:start}.c small{display:none}#hint{display:block;font-size:12px!important}#mid{gap:4px}.card{width:60vw;padding:14px 20px;border-radius:20px}#sc{padding:10px}.card h3{font-size:25px}.card .q{font-size:21px}.card .q.m{font-size:18px}.card .q.s{font-size:15px}.card .d{font-size:15px;margin-top:4px}.card .e{margin-top:8px;padding:4px 16px;font-size:17px}.tag{margin-bottom:6px;font-size:14px;padding:3px 12px}.ch{margin-top:10px;gap:8px;flex-flow:row wrap}.ch .b{padding:7px 16px;font-size:16px;border-radius:16px;flex:1 1 40%}.ch.one .b{flex:none}.ch small{font-size:12px}.rs>div{padding:6px 12px}#home{padding:10px}.pan{padding:14px 20px}.pan p{font-size:14px;margin:4px 0 8px}h1{font-size:32px}.pl{margin-bottom:6px}.pl input{padding:6px 12px}.row{margin-top:8px}}
 #sc.candle{justify-content:flex-start}#sc.candle .bg{object-position:88% center}
 @media (min-width:1100px){#sc.candle .card{width:min(54vw,860px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="home"><div class="pan"><h1>慈語回鄉路</h1><p>擲骰走路、大聲念慈語，一路降脾氣、立外功，大家一起走回家鄉。同一個畫面輪流玩，1 到 6 人。</p><div id="pls"></div>
-<div class="row"><button class="b l" id="add">加一位</button><button class="b o" id="go">開始回鄉</button></div><div class="row"><button class="b g hide" id="cont">接續上次</button><button class="b l" id="how0">玩法</button><button class="b l" id="share">分享 QR code</button></div></div></main>
-<main id="game" class="hide"><div id="bw"><div id="board"><div id="mid"><h2>慈語回鄉路</h2><div id="who" aria-live="polite"></div><div id="die" class="die" role="img"></div><div class="mb" id="act"></div><div id="hint"></div></div></div></div>
+<div class="row"><button class="b l" id="add">加一位</button><button class="b o" id="go">開始回鄉</button></div><div class="row"><button class="b g hide" id="cont">接續上次</button><button class="b l" id="how0">玩法</button><button class="b l" id="share">分享 QR code</button><div style="color:#515a80;font-size:14px;margin-top:14px">第 6 版</div></div></main>
+<main id="game" class="hide"><div id="bw"><div id="board"><div id="mid"><div id="who" aria-live="polite"></div><div id="die" class="die" role="img"></div><div id="hint"></div><div class="mb" id="act"></div></div></div></div>
 <aside id="side"><div class="top"><span id="tm"></span><button id="how">玩法</button><button id="snd"></button><button id="quit">結束</button></div><div id="ps"></div><div id="log"></div></aside></main>
 <div id="sc" class="hide" role="dialog" aria-modal="true"></div><canvas id="fx"></canvas>
 <script>
@@ -74,16 +78,62 @@ let FAST=false;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const COL=['#e9804d','#4f86d9','#3fa36c','#9a7be0','#d9527f','#c99a1e'];
 // 角色卡：起始脾氣毛病 t、外功 m（想調整難度改這裡）
-const ROLE=[{n:'學生',t:6,m:120},{n:'上班族',t:8,m:140},{n:'老師',t:7,m:130},{n:'廚師',t:9,m:150},{n:'農夫',t:7,m:130},{n:'護理師',t:8,m:140},{n:'音樂人',t:9,m:150},{n:'店長',t:10,m:160}];
+const ROLE=[{n:'學生',t:4,m:130},{n:'上班族',t:6,m:150},{n:'老師',t:5,m:140},{n:'廚師',t:7,m:160},{n:'農夫',t:5,m:140},{n:'護理師',t:6,m:150},{n:'音樂人',t:7,m:160},{n:'店長',t:8,m:170}];
 // 規則數字
-const R={cash:300,pay:200,tao:100,give:50,laps:3,min:60,goal:300,mid:200,table:250};
-const N={start:['起點','領薪水'],life:['人生','事件牌'],self:['修己','慈語牌'],tao:['求道','機會'],merit:['行功','慈語牌'],recite:['記誦','慈語牌'],wu:['無常','降臨']};
-const B='start life self tao merit recite wu self life merit tao recite life wu tao merit self life recite wu self merit life tao self recite merit wu'.split(' ');
-const INFO={start:'每經過起點一次，領薪水 '+R.pay+' 元，先還欠款。',life:'抽一張人生事件牌，金額照辦，再選怎麼面對。',self:'翻修己牌，大聲念慈語。脾氣毛病 -1 或 -2。',tao:'付 '+R.tao+' 元功德費求道，得 2 張免死金牌。每人一次。',merit:'翻行功牌，大聲念慈語。外功 +10 到 +30。',recite:'大聲念出，全桌跟著複誦。脾氣毛病 -1、外功 +10。',wu:'存款歸零，回到起點。交一張免死金牌，可留下一半。'};
-const xy=i=>i<7?[0,6-i]:i<15?[i-6,0]:i<21?[8,i-14]:[28-i,6];
+const R={cash:300,pay:200,tao:100,give:50,laps:2,min:60,goal:300,mid:200,table:250};
+// 棋盤：OUT 外圈（人間路 28 格）、INN 內圈（回家路 20 格）
+const OUT='start family self traffic merit guide wu market recite redlight tao work lift merit elder wallet veg self phone pass health merit lost recite tao wu seat birthday'.split(' ');
+const INN='in kitchen dispute recite legs speech invite sleepy self busy lecture song wu clean slip merit help daily unwell forget'.split(' ');
+const ring=p=>p.ring?INN:OUT,RN=['人間路','回家路'];
+// 每格：n 格名（/ 為換行）、c 顏色、i 說明
+const N={start:{n:'起點',c:'start',i:`每走完一圈，領薪水 ${R.pay} 元，先還欠款。`},in:{n:'入口',c:'start',i:`求道後從這裡踏上回家路。每走完一圈領薪水 ${R.pay} 元，走完 ${R.laps} 圈就到家。`},
+self:{n:'修己',c:'self',i:'翻修己牌，大聲念慈語。脾氣毛病 -1 或 -2。'},merit:{n:'行功',c:'merit',i:'翻行功牌，大聲念慈語。外功 +10 到 +30。'},recite:{n:'記誦',c:'recite',i:'大聲念出，全桌跟著複誦。脾氣毛病 -1、外功 +10。'},
+tao:{n:'求道',c:'tao',i:`付 ${R.tao} 元功德費求道，得 2 張免死金牌，直接踏上回家路。`},wu:{n:'無常',c:'wu',i:'存款歸零，回到這一圈的起點。交一張免死金牌，可留下一半。'},
+family:{n:'家人',c:'life',life:'生'},elder:{n:'長輩',c:'life',life:'老'},health:{n:'健康',c:'life',life:'病'},work:{n:'工作',c:'life',life:'職'}};
+// 事件格：s 情境、o 選項（T 脾氣毛病、M 外功、C 存款、draw 抽牌、skip 停一回合、go 移動、mate 同桌得外功）
+const EV={
+guide:{n:'遇見/引師',c:'way',bg:'guide',s:'有緣人帶路，直接走到前面的「求道」。',o:[{t:'跟著走',go:'tao',c:'o'}]},
+pass:{n:'路過/佛堂',c:'way',bg:'pass',s:'聽見裡面傳來笑聲，要不要進去看看？擲骰，4 以上就走到前面的「求道」。',o:[{t:'擲骰看看',roll:'tao',c:'o'}]},
+traffic:{n:'塞車',c:'fun',bg:'traffic',s:'前面一動也不動，後面又在催。',o:[{t:'深呼吸三次',d:'大家一起數',T:-1,c:'g'},{t:'猛按喇叭',T:1}]},
+market:{n:'菜市場',c:'fun',bg:'market',s:'買完菜才發現，老闆多找了 50 元。',o:[{t:'走回去還他',M:20,c:'g'},{t:'默默收下',C:50,T:1}]},
+seat:{n:'讓座',c:'fun',bg:'seat',s:'車上來了一位提著大包小包的阿嬤。',o:[{t:'起身讓座',M:10,c:'g'}]},
+wallet:{n:'撿到/錢包',c:'fun',bg:'wallet',s:'鼓鼓的，裡面還有全家福照片。',o:[{t:'送回去給失主',M:20,c:'g'}]},
+veg:{n:'吃素日',c:'fun',bg:'veg',s:'今天輪到你掌廚，說出一道拿手的素菜。',o:[{t:'說好了，開飯',T:-1,c:'g'}]},
+lift:{n:'順風車',c:'fun',bg:'lift',s:'朋友剛好經過，載你一程。前進 3 格。',o:[{t:'上車',go:3,c:'g'}]},
+lost:{n:'迷路',c:'fun',bg:'lost',s:'只顧著看手機，轉錯彎了。後退 2 格。',o:[{t:'往回走',go:-2}]},
+redlight:{n:'半夜的/紅燈',c:'story',bg:'redlight',s:'半夜，紅燈還有 28 秒，整條街只剩便利商店亮著。\n「走啦，又沒人看見～」「有啊。」「誰？」「……那隻貓。」\n換你站在路口，你會怎麼做？',card:'redlight',o:[{t:'走過去',d:'前進 3 格',go:3,c:'l',say:['你走過去了','沒有扣分。\n貓還在看你。']},{t:'等綠燈',d:'全桌一起安靜等 10 秒',c:'l',count:10,say:['綠燈了','沒有加分。\n貓伸個懶腰，先走了。']}]},
+phone:{n:'滑手機',c:'fun',bg:'phone',s:'不知不覺滑了兩小時。放下手機，看著同桌說聲「你好」。',o:[{t:'說了',T:-1,c:'g'}]},
+birthday:{n:'生日/快樂',c:'story',bg:'birthday',s:'今天生日，只想低調，最好沒有人記得數字。\n偏偏有人笑嘻嘻走過來：「歐巴桑～你還怕人家叫你歐巴桑喔？」\n他不知道今天是你生日。',card:'birthday',o:[{t:'跟著笑出來',T:-1,c:'g'},{t:'當場翻臉',T:1,d:'全桌都很同情你'}]},
+dispute:{n:'人事考',c:'test',bg:'dispute',s:'和人意見不合，心裡不舒服。',o:[{t:'轉個念',d:'抽一張修己牌',draw:'self',c:'g'},{t:'跟他計較',T:1}]},
+speech:{n:'造口業',c:'test',bg:'speech',s:'聊天聊過頭，說了別人。當場讚美一位同桌，把話轉回來。',o:[{t:'讚美了',T:-1,c:'g'},{t:'說不出口',T:1}]},
+slip:{n:'無心/之過',c:'test',bg:'slip',s:'不小心讓人難過了。',o:[{t:'說聲對不起',T:-1,c:'g'},{t:'找個理由',T:1}]},
+unwell:{n:'身體/微恙',c:'test',bg:'unwell',s:'沒什麼力氣，道心也有點退轉。',o:[{t:'請同桌說句鼓勵的話',mate:10,ask:'誰來說一句鼓勵的話？',need:1,c:'g'},{t:'自己休息',skip:1}]},
+busy:{n:'工作忙',c:'test',bg:'busy',s:'忙到好久沒回佛堂了。',o:[{t:'撥空回去',d:'抽一張記誦牌',draw:'recite',c:'g'},{t:'下次再說',skip:1}]},
+invite:{n:'度新/道親',c:'dao',bg:'invite',s:'帶一位還在人間路的同桌，走到「求道」門前。',o:[{t:'出發',M:20,invite:1,c:'g'}]},
+help:{n:'成全',c:'dao',bg:'help',s:'關心一位外功最少的同桌，陪他走一段。',o:[{t:'去關心他',M:20,least:10,c:'g'}]},
+lecture:{n:'講課',c:'dao',bg:'lecture',s:'輪到你上台 30 秒，分享一句今天抽到的慈語。',o:[{t:'講完了',M:30,c:'g'},{t:'腿在發抖，下次再講'}]},
+kitchen:{n:'廚房/幫辦',c:'dao',bg:'kitchen',s:'切辣椒切到流眼淚，大家還以為你很感動。',o:[{t:'擦擦眼淚，繼續切',M:20,c:'g'}]},
+clean:{n:'打掃/佛堂',c:'dao',bg:'clean',s:'地掃乾淨，心也乾淨。',o:[{t:'掃好了',T:-1,M:10,c:'g'}]},
+legs:{n:'腿麻了',c:'joy',bg:'legs',s:'叩首完站不起來，請一位同桌扶一把。',o:[{t:'扶我一下',M:10,mate:10,ask:'誰來扶一把？',c:'g'}]},
+sleepy:{n:'打瞌睡',c:'joy',bg:'sleepy',s:'聽課點頭如搗蒜，講師還以為你很認同。全桌一起伸個懶腰。',o:[{t:'醒了',T:-1,c:'g'}]},
+song:{n:'善歌/走音',c:'joy',bg:'song',s:'唱一句善歌，走音也沒關係。',o:[{t:'全桌一起合唱',M:30,c:'g'},{t:'自己唱一句',M:20},{t:'今天先聽就好'}]},
+shoes:{n:'一紅一藍',c:'joy',bg:'slippers',s:'講師穿紅拖鞋，學員穿藍拖鞋。課上到一半，低頭一看，兩個人都是一腳紅、一腳藍。',p:'「內心謙下是功，眾生平等是德。」',ps:'師尊叮嚀慈語　第 006 則',w:['self',1],card:'shoes',o:[{t:'全桌一起念，再低頭看看腳',all:10,c:'g'}]},
+forget:{n:'忘詞了',c:'joy',bg:'forget',s:'背經背到一半卡住了，同桌可以提示。',o:[{t:'再背一次',d:'抽一張記誦牌',draw:'recite',c:'g'}]}};
+// 道場日常：走到這格隨機抽一件
+Object.assign(EV,{
+fruit:{n:'擺供果',c:'joy',bg:'fruit',s:'才剛疊好，一顆蘋果滾下來，滿地跑。大家一起追回來。',o:[{t:'追到了，重新擺好',M:10,c:'g'}]},
+lineup:{n:'排班',c:'joy',bg:'lineup',s:'一緊張就左右不分，站錯邊了。全桌一起舉起右手，確認一下。',o:[{t:'這次站對了',T:-1,c:'g'}]},
+incense:{n:'早起獻香',c:'joy',bg:'incense',s:'天還沒亮，鬧鐘已經響第三次了。',o:[{t:'起床',T:-1,M:10,c:'g'},{t:'再睡五分鐘',skip:1}]},
+dishes:{n:'盛情難卻',c:'joy',bg:'dishes',s:'道親一直幫你夾菜，碗裡疊得像一座小山。',o:[{t:'說聲謝謝，全部吃光',M:10,c:'g'}]},
+photo:{n:'大合照',c:'joy',bg:'photo',s:'拍了五張，每張都有人閉眼睛。全桌一起擺個姿勢，再拍一張。',o:[{t:'這張很好',T:-1,c:'g'}]}});
+D.daily=['shoes','fruit','lineup','incense','dishes','photo'];
+N.daily={n:'道場/日常',c:'joy',i:'抽一件道場裡的小事，看看今天遇到什麼。'};
+for(const k in EV)N[k]={n:EV[k].n,c:EV[k].c,i:EV[k].s};
+const xy=(i,r)=>r?(i<5?[0,4-i]:i<11?[i-4,0]:i<15?[6,i-10]:[20-i,4]):i<7?[0,6-i]:i<15?[i-6,0]:i<21?[8,i-14]:[28-i,6];
+const plain=k=>N[k].n.replace('/','');
 const pawn=c=>`<svg viewBox="0 0 60 68" aria-hidden="true"><path d="M14 40Q30 30 46 40L52 64Q30 70 8 64Z" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M14 41Q30 50 46 41L44 48Q30 55 16 48Z" fill="#fff1cf"/><circle cx="30" cy="24" r="18" fill="#f6cba9" stroke="#fff" stroke-width="3"/><path d="M12 24Q10 5 30 5Q50 5 48 24Q40 13 30 14Q20 13 12 24Z" fill="#4a3540"/><path d="M29 6Q30 0 37 1L34 7Z" fill="#4a3540"/><circle cx="23" cy="26" r="2.3" fill="#3a2b36"/><circle cx="37" cy="26" r="2.3" fill="#3a2b36"/><path d="M26 33q4 3 8 0" stroke="#a5483c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 let G=null,names=['玩家一','玩家二'],mute=false,AC;
-const store={get(){try{return JSON.parse(localStorage.getItem('huixiang1'))}catch(e){return null}},set(v){try{v?localStorage.setItem('huixiang1',JSON.stringify(v)):localStorage.removeItem('huixiang1')}catch(e){}}};
+const store={get(){try{return JSON.parse(localStorage.getItem('huixiang2'))}catch(e){return null}},set(v){try{v?localStorage.setItem('huixiang2',JSON.stringify(v)):localStorage.removeItem('huixiang2')}catch(e){}}};
 // 聲音
 function tone(fs,d=.16,ty='sine',v=.12){if(mute||FAST)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();if(AC.state==='suspended')AC.resume();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*d;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d*3)})}catch(e){}}
 const S={step:()=>tone([520],.06),roll:()=>tone([300,380,330,420],.07,'triangle'),good:()=>tone([523,659,784]),card:()=>tone([440,587],.1),tao:()=>tone([523,659,784,1047,1319],.17),wu:()=>tone([330,294,247,196],.34,'sine',.16)};
@@ -102,11 +152,11 @@ function scene(bg,html,opts,o={}){return new Promise(res=>{const sc=$('#sc'),v=V
  const c=sc.querySelector('.card');c.scrollTop=0;c.focus({preventScroll:true});
  const pick=i=>{sc.onclick=null;if(!o.keep){sc.classList.add('hide');sc.innerHTML='';particles(null)}res(opts[i].v)};
  sc.onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)pick(+b.dataset.i)};if(window.AUTO)window.AUTO(opts,pick,html)})}
-const tag=(k,t)=>`<span class="tag ${k}"${k==='life'?' style="box-shadow:inset 0 0 0 2px #1b214533"':''}>${t}</span>`;
+const tag=(k,t)=>`<span class="tag ${k}"${k==='life'||k==='fun'?' style="box-shadow:inset 0 0 0 2px #1b214533"':''}>${t}</span>`;
 const fmt=n=>Number.isInteger(n)?n:n.toFixed(1),sg=n=>(n>0?'+':'')+fmt(n);
 // 規則
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function draw(k){if(!G.deck[k]||!G.deck[k].length)G.deck[k]=shuf(D[k].map((_,i)=>i));return G.deck[k].pop()}
+function draw(k,c){const q=k+(c||'');if(!G.deck[q]||!G.deck[q].length)G.deck[q]=shuf(D[k].map((_,i)=>i).filter(i=>!c||D[k][i].k===c));return G.deck[q].pop()}
 const log=t=>{G.log.unshift(t);G.log.length=Math.min(G.log.length,6)};
 const addT=(p,n)=>{p.temper=Math.max(0,p.temper+n)},addM=(p,n)=>{p.merit+=n};
 const debt=p=>p.debts.reduce((s,d)=>s+d.a,0);
@@ -125,17 +175,20 @@ async function word(p,k){const i=draw(k),c=D[k][i],nm={self:'修己牌',merit:'�
   if(!a){const n=await dice();r=n>=4?.5:0;S.roll();await scene(bg,`${tag(k,nm)}<div class="die" id="d2" style="margin:10px 0 18px"></div><h3>${r?'有在努力，領一半':'這次先不領'}</h3><div class="d">${r?'擲出 '+n+'，繼續加油。':'擲出 '+n+'，把這句慈語帶著，下次再來。'}</div>`,[{t:'好',v:1,c:'g'}],{dice:n})}}
  if(c.d)addT(p,-c.d*r);if(c.m)addM(p,c.m*r);
  const got=[c.d&&r?`脾氣毛病 ${sg(-c.d*r)}`:'',c.m&&r?`外功 ${sg(c.m*r)}`:''].filter(Boolean).join('、')||'沒有領取';log(`${p.n}念了${nm}：${got}`);if(r)S.good();show()}
-async function tao(p){const t=tag('tao','求道機會');if(p.tao){await scene('tao',`${t}<h3>${esc(p.n)}已經求道</h3><div class="d">每人只能求道一次。珍惜這份因緣，繼續往前走。</div>`,[{t:'繼續',v:1,c:'o'}]);log(`${p.n}經過求道的門`);return}
+async function tao(p){const t=tag('tao','求道機會');
  const need=Math.max(0,R.tao-p.money),me=G.ps.indexOf(p);const lend=need?G.ps.map((q,i)=>({q,i})).filter(x=>x.i!==me&&x.q.money>=need):[];
  const op=need?lend.map(x=>({t:`向${esc(x.q.n)}借 ${need} 元求道`,d:`請先問過${esc(x.q.n)}。借出者外功 +10，領薪水時先還`,v:x.i})):[{t:`付 ${R.tao} 元，求道`,v:-1,c:'o'}];op.push({t:'這次先不求',v:-2,c:op.length?'l':'o'});
  const a=await scene('tao',`${t}<h3>今世能求道，<br>是三世有修。</h3><div class="d">功德費 ${R.tao} 元，你有 ${p.money} 元。${need&&!lend.length?'目前沒有人借得出來，下次再來。':''}</div>`,op);
  if(a===-2){log(`${p.n}這次沒有求道`);return}
- if(a>=0){const q=G.ps[a];q.money-=need;p.money+=need;owe(p,a,need);addM(q,10)}p.money-=R.tao;p.tao=true;p.medals+=2;S.tao();show();
- await scene('tao',`${t}<h3>恭喜${esc(p.n)}求道！</h3><div class="d">請全場大聲恭喜。\n領 2 張免死金牌，結算時外功再加 30。</div>`,[{t:'恭喜恭喜',v:1,c:'o'}],{fx:'party'});log(`${p.n}求道了，領 2 張免死金牌`);show()}
+ if(a>=0){const q=G.ps[a];q.money-=need;p.money+=need;owe(p,a,need);addM(q,10)}p.money-=R.tao;p.tao=true;p.medals+=2;S.tao();
+ await scene('tao',`${t}<h3>恭喜${esc(p.n)}求道！</h3><div class="d">請全場大聲恭喜。\n領 2 張免死金牌，結算時外功再加 30。
+門打開了，踏上回家的路。</div>`,[{t:'走進去',v:1,c:'o'}],{fx:'party'});await choose(p);p.ring=1;p.pos=0;log(`${p.n}求道了，踏上回家路`);await arrive(p)}
+// 跳進內圈後停在金色棋盤，按了才換人
+function arrive(p){if(FAST)return Promise.resolve();return new Promise(r=>{const t=G.turn;G.turn=G.ps.indexOf(p);show();S.tao();$('#who').innerHTML=`${esc(p.n)}踏上回家路了！`;$('#hint').textContent='棋子在左下角的入口';$('#act').innerHTML='<button class="b o" id="nx">繼續</button>';particles('party');document.body.append(cv);cv.style.zIndex=15;$('#nx').onclick=()=>{$('#act').innerHTML='';particles(null);cv.style.zIndex='';G.turn=t;show();r()};$('#nx').focus({preventScroll:true})})}
 async function wu(p){S.wu();const h=Math.floor(p.money/2/50)*50;const op=[{t:'放下，重新出發',d:`存款 ${p.money} 元歸零`,v:0}];if(p.medals&&p.money)op.push({t:'交一張免死金牌',d:`存款留下 ${h} 元，還有 ${p.medals} 張`,v:1,c:'o'});
- const a=await scene('wu',`${tag('wu','無常降臨')}<h3>如果，<br>只是如果…</h3><div class="d">歸天。存款歸零，回到起點。\n脾氣毛病和外功不變${debt(p)?'，欠款仍要還':''}。</div>`,op);
- if(a){p.medals--;p.money=h}else p.money=0;p.pos=0;log(`無常降臨，${p.n}回到起點${a?`，留下 ${h} 元`:''}`);show()}
-async function life(p){const c=D.life[draw('life')],me=G.ps.indexOf(p);S.card();const bg=c.good?'good':'bad';let short=0;
+ const a=await scene('wu',`${tag('wu','無常降臨')}<h3>如果，<br>只是如果…</h3><div class="d">歸天。存款歸零，回到${p.ring?'回家路的入口':'起點'}。\n脾氣毛病和外功不變${debt(p)?'，欠款仍要還':''}。</div>`,op);
+ if(a){p.medals--;p.money=h}else p.money=0;p.pos=0;log(`無常降臨，${p.n}回到${p.ring?'入口':'起點'}${a?`，留下 ${h} 元`:''}`);show()}
+async function life(p,cat){const c=D.life[draw('life',cat)],me=G.ps.indexOf(p);S.card();const bg=c.good?'good':'bad';let short=0;
  const head=`${tag('life',(c.good?'順境':'逆境')+'・'+c.k)}<h3>${esc(c.h)}</h3><div class="d">${esc(c.t)}</div><div class="e" style="background:${c.a<0?'#ffd3c7':'#ffe08a'}">${c.a?sg(c.a)+' 元':'金額 0'}</div>`;
  if(c.a>0)p.money+=c.a;else if(c.a<0)short=pay(p,-c.a);show();const note=short?`<div class="d">錢不夠，${short} 元先記欠款，領薪水時再還。</div>`:'';
  if(c.good){const a=await scene(bg,head,[{t:`回饋 ${R.give} 元`,d:'抽一張行功牌',v:1,c:'g',off:p.money<R.give},{t:'不回饋',d:'沒有其他影響',v:0}]);log(`${p.n}：${c.h}${c.a?' '+sg(c.a)+' 元':''}`);if(a){p.money-=R.give;show();await word(p,'merit')}return}
@@ -147,34 +200,61 @@ async function life(p){const c=D.life[draw('life')],me=G.ps.indexOf(p);S.card();
  else if(a==='s'){if(p.medals){p.medals--;log(`${p.n}用金牌跳過「${c.h}」`)}else{p.skip=true;log(`${p.n}跳過「${c.h}」，下回合停一次`)}}
  else{const i=await scene(bg,`${tag('life','逆境陪伴')}<h3>誰願意陪${esc(p.n)}一程？</h3><div class="d">付 ${R.give} 元，外功 +10。</div>`,[...mates.map(x=>({t:esc(x.q.n),d:`存款 ${x.q.money} 元`,v:x.i,c:'g'})),{t:'沒有人方便，自己面對',v:-1,c:'l'}]);
   if(i<0){await word(p,'self')}else{const q=G.ps[i];q.money-=R.give;addM(q,10);log(`${q.n}陪伴${p.n}，外功 +10`);S.good()}}show()}
-async function move(p,n){$('#act').innerHTML='';for(let i=0;i<n;i++){p.pos=(p.pos+1)%28;S.step();show();await wait(300);if(!p.pos){p.laps++;const m=salary(p);log(`${p.n}走完第 ${p.laps} 圈，領薪水 ${R.pay} 元${m?'，'+m:''}`);let g='';if(p.laps===2&&p.medals){g=`\n第二圈走完，回收 ${p.medals} 張免死金牌。`;p.medals=0}S.good();show();
-   if(p.laps>=R.laps)return true;await scene('good',`${tag('start','回到起點')}<h3>${esc(p.n)}走完第 ${p.laps} 圈</h3><div class="d">領薪水 ${R.pay} 元${m?'，'+m:''}。${g}</div>`,[{t:'繼續往前',v:1,c:'g'}])}}return false}
+const tx=x=>[x.T?`脾氣毛病 ${sg(x.T)}`:'',x.M?`外功 ${sg(x.M)}`:'',x.C?`存款 +${x.C}`:'',x.skip?'停一回合':''].filter(Boolean).join('、');
+async function mate(p,ask,note,ms){ms=ms||G.ps.filter(q=>q!==p);if(!ms.length)return null;const i=await scene('recite',`<h3>${ask}</h3><div class="d">${note}</div>`,ms.map((q,i)=>({t:esc(q.n),v:i,c:'g'})));return ms[i]}
+async function event(p,k){const e=EV[k],nm=plain(k),solo=G.ps.length<2;S.card();
+ const head=`${tag(e.c,nm)}<div class="q m">${e.s}</div>${e.p?`<div class="d" style="background:#fff0c9;border-radius:18px;padding:12px 18px;color:var(--ink)"><span style="font-size:1.2em">${e.p}</span><br><small>${e.ps}</small></div>`:""}`;
+ const a=await scene(e.bg,head,e.o.map((x,i)=>({t:x.t,d:[x.d,tx(x),x.mate?`他外功 +${x.mate}`:'',x.least?`他外功 +${x.least}`:'',x.all?`每個人外功都 +${x.all}，一樣多`:''].filter(Boolean).join('；'),v:i,c:x.c||'l',off:x.need&&solo})));
+ const x=e.o[a],eff=tx(x);if(x.T)addT(p,x.T);if(x.M)addM(p,x.M);if(x.C)p.money+=x.C;if(x.all)G.ps.forEach(q=>addM(q,x.all));if(e.w)p.cards.push(e.w);if(x.skip)p.skip=true;log(`${p.n}・${nm}${eff?'：'+eff:x.all?`：每人外功 +${x.all}`:''}`);if(x.M>0||x.T<0||x.C)S.good();show();
+ if(x.mate){const q=await mate(p,x.ask,`他的外功 +${x.mate}`);if(q){addM(q,x.mate);log(`${q.n}幫了${p.n}，外功 +${x.mate}`);show()}}
+ if(x.least&&!solo){const o=G.ps.filter(q=>q!==p),m=Math.min(...o.map(q=>q.merit)),q=o.find(q=>q.merit===m);addM(q,x.least);log(`${p.n}成全${q.n}，${q.n}外功 +${x.least}`);show();await scene('merit',`${tag('dao','成全')}<h3>${esc(p.n)}關心了${esc(q.n)}</h3><div class="d">${esc(q.n)}外功 +${x.least}。對他說一句打氣的話吧。</div>`,[{t:'說好了',v:1,c:'g'}])}
+ if(x.invite){const o=G.ps.filter(q=>q!==p&&!q.ring);if(!o.length){if(!solo)await scene('hall',`${tag('dao',nm)}<h3>大家都在回家路上了</h3><div class="d">沒有人落下，真好。</div>`,[{t:'繼續走',v:1,c:'g'}])}
+  else{const q=await mate(p,'要帶誰去求道？','他會直接走到最近的「求道」。',o),T=[10,24].sort((a,b)=>dist(a,q.pos)-dist(b,q.pos))[0];q.pos=T;log(`${p.n}帶${q.n}走到求道門前`);await tao(q)}}
+ if(x.count&&!FAST)await hold(e.bg,x.count);
+ if(x.say)await scene(e.bg,`${tag(e.c,nm)}<h3>${x.say[0]}</h3><div class="d">${x.say[1]}</div>`,[{t:'繼續',v:1}]);
+ if(e.card)await story(p,e.card);
+ if(x.draw)await word(p,x.draw);
+ let go=x.go;if(x.roll){const n=await dice();S.roll();await scene(e.bg,`${tag(e.c,nm)}<div class="die" id="d2" style="margin:10px 0 18px"></div><h3>${n>=4?'進去看看吧':'今天還沒有緣分'}</h3><div class="d">擲出 ${n}，${n>=4?'走到前面的「求道」。':'下次經過再說。'}</div>`,[{t:'好',v:1,c:'g'}]);if(n>=4)go=x.roll}
+ if(go){const L=ring(p),n=go==='tao'?((L.indexOf('tao',p.pos+1)-p.pos)):go;await hop(p,n);await land(p)}}
+async function hold(bg,n){const sc=$('#sc');sc.className='';sc.innerHTML=`<img class="bg" src="assets/${bg}.jpg" alt=""><div class="card" style="text-align:center"><div class="d">全桌安靜，一起等。</div><div id="cd" style="font-size:clamp(90px,14vw,190px);line-height:1.1;color:#e0483c">${n}</div></div>`;for(let i=n;i>0;i--){const c=$('#cd');if(c)c.textContent=i;await wait(1000)}S.good();sc.classList.add('hide');sc.innerHTML=''}
+const ST={shoes:['一紅一藍','兩個人的拖鞋，怎麼都一腳紅一腳藍？'],birthday:['生日快樂','有一句話，特別會刺到我'],redlight:['半夜的紅燈','沒有人看見的時候']};
+async function choose(p){const ks=Object.keys(ST).filter(k=>!(p.stories||[]).includes(k));if(!ks.length)return;const k=await scene('hall',`${tag('story','帶一張慈語卡上路')}<h3>${esc(p.n)}，哪一張像你？</h3><div class="d">選一張帶著走，回家以後自己慢慢做。</div>`,ks.map(k=>({t:ST[k][0],d:ST[k][1],v:k,c:'l'})));await story(p,k)}
+async function story(p,k){p.stories=p.stories||[];if(!p.stories.includes(k))p.stories.push(k);await scene(k==='shoes'?'slippers':k,`<div class="kd"><img src="assets/card-${k}.jpg" alt="慈語卡與 QR code"><div><h3>這張卡給你</h3><img class="bq" src="assets/q-${k}.png" alt=""><div class="d">用自己的手機掃進去，或先拍下來，回家再打開。</div><a class="lk" style="display:inline-flex;align-items:center;margin-top:8px" href="card.html?c=${k}" target="_blank" rel="noopener">用這台裝置打開</a></div></div>`,[{t:'全桌一起念一次慈語，繼續走',v:1,c:'g'}])}
+const dist=(a,b)=>Math.min((a-b+28)%28,(b-a+28)%28);
+async function hop(p,n){const s=Math.sign(n),L=ring(p).length;for(let i=0;i<Math.abs(n);i++){p.pos=(p.pos+s+L)%L;S.step();show();await wait(260)}await wait(220)}
+async function land(p){const k=ring(p)[p.pos];if(k==='tao')await tao(p);else if(k==='wu')await wu(p);else if(N[k].life)await life(p,N[k].life);else if(k==='daily')await event(p,D.daily[draw('daily')]);else if(EV[k])await event(p,k);else if(k!=='start'&&k!=='in')await word(p,k)}
+async function move(p,n){$('#act').innerHTML='';const L=ring(p).length;for(let i=0;i<n;i++){p.pos=(p.pos+1)%L;S.step();show();await wait(300);if(!p.pos){const k=p.ring?++p.in:++p.laps,m=salary(p);log(`${p.n}走完${RN[p.ring]}第 ${k} 圈，領薪水 ${R.pay} 元${m?'，'+m:''}`);let g='';if(p.ring&&k===1&&p.medals){g=`\n回收 ${p.medals} 張免死金牌。`;p.medals=0}S.good();show();
+   if(p.ring&&k>=R.laps)return true;await scene(p.ring?'home':'good',`${tag('start',p.ring?'回到入口':'回到起點')}<h3>${esc(p.n)}走完${RN[p.ring]}第 ${k} 圈</h3><div class="d">領薪水 ${R.pay} 元${m?'，'+m:''}。${p.ring?'再一圈就到家了。':'求道之後，就能踏上回家路。'}${g}</div>`,[{t:'繼續往前',v:1,c:'g'}])}}return false}
 async function turn(){const p=G.ps[G.turn];G.T=(G.T||0)+1;G.cur=null;show();FAST||store.set(G);
  if(p.skip){p.skip=false;await scene('bad',`${tag('life','休息一回合')}<h3>${esc(p.n)}先停一停</h3><div class="d">上次跳過了人生事件，這回合休息。</div>`,[{t:'知道了',v:1}]);return next()}
- const n=await rollUI(p);if(!G)return;if(await move(p,n))return finish(`${p.n}走完第三圈`);
- const k=B[p.pos];await wait(260);if(k==='tao')await tao(p);else if(k==='wu')await wu(p);else if(k==='life')await life(p);else if(k!=='start')await word(p,k);next()}
-function rollUI(p){return new Promise(res=>{$('#who').innerHTML=`輪到 <span style="color:${p.c};filter:brightness(.78)">${esc(p.n)}</span>`;$('#hint').textContent=`在第 ${p.pos+1} 格，第 ${Math.min(p.laps+1,3)} 圈`;
+ const n=await rollUI(p);if(!G)return;if(await move(p,n))return finish(`${p.n}到家了`);
+ await wait(260);await land(p);next()}
+function rollUI(p){return new Promise(res=>{$('#who').innerHTML=`輪到 <span style="color:${p.c};filter:brightness(.78)">${esc(p.n)}</span>`;const ot=G.ps.filter(q=>q.ring!==p.ring).map(q=>esc(q.n));$('#hint').innerHTML=RN[p.ring]+(ot.length?`・${ot.join('、')}在${RN[1-p.ring]}`:'');
  const A=$('#act');A.innerHTML='<button class="b o" id="rb">擲骰</button><button class="lk" id="rr">用實體骰子</button>';let done=false;
- const go=async n=>{if(done)return;done=true;A.innerHTML='';await spin($('#die'),n);$('#hint').textContent=`${n} 點，走到第 ${(p.pos+n)%28+1} 格`;await wait(450);res(n)};
+ const go=async n=>{if(done)return;done=true;A.innerHTML='';await spin($('#die'),n);$('#hint').textContent=`走 ${n} 步`;await wait(450);res(n)};
  $('#rb').onclick=async()=>go(await dice());$('#rr').onclick=()=>{A.innerHTML=[1,2,3,4,5,6].map(i=>`<button class="b l" style="padding:8px 0;width:48px" data-n="${i}">${i}</button>`).join('');$('#hint').textContent='擲出幾點？';A.onclick=e=>{const n=+e.target.dataset.n;if(n){A.onclick=null;go(n)}}};
  if(!FAST)$('#rb').focus({preventScroll:true});if(window.AUTO)go(1+(Math.random()*6|0))})}
-function next(){if(!G||G.over)return;if(G.sec>=R.min*60)return finish('時間滿 1 小時');G.turn=(G.turn+1)%G.ps.length;FAST?Promise.resolve().then(turn):turn()}
+function next(){if(!G||G.over)return;if(G.sec>=R.min*60)return finish(`時間滿 ${R.min} 分鐘`);G.turn=(G.turn+1)%G.ps.length;FAST?Promise.resolve().then(turn):turn()}
 function grade(p){const m=p.merit+(p.tao?30:0),a=p.temper<=0,b=m>=R.goal;return{m,g:a&&b?'回鄉':a||b||m>=R.mid?'在路上':'再接再厲'}}
 async function finish(why){G.over=true;store.set(null);show();const r=G.ps.map(p=>({p,...grade(p)})),sum=r.reduce((s,x)=>s+x.m,0),need=G.ps.length*R.table,ok=sum>=need;G.res=r;S.tao();
- for(;;){const a=await scene('home',`${tag('start','結算')}<h3>${ok?'同桌共修，全桌圓滿':'這一趟，辛苦了'}</h3><div class="d">${esc(why)}。全桌外功 ${fmt(sum)}，圓滿是 ${need}。存款不計分。</div><div class="rs">${r.map(x=>`<div>${pawn(x.p.c)}<span>${esc(x.p.n)}<small>脾氣毛病 ${fmt(x.p.temper)}，外功 ${fmt(x.m)}${x.p.tao?'（含求道 +30）':''}</small></span><strong>${x.g}</strong></div>`).join('')}</div><div class="d">回鄉：脾氣毛病 0，且外功 300 以上。\n在路上：達成一項，或外功 200 以上。</div>`,[{t:'一起看抽到的慈語',v:1,c:'g'},{t:'分享給朋友',v:2},{t:'再玩一次',v:0}],{fx:ok||r.some(x=>x.g==='回鄉')?'party':'home'});
-  if(!a)break;if(a===2){await share();continue}await scene('home',`<h3>抽到的慈語</h3>${G.ps.map((p,i)=>`<div class="d">${esc(p.n)}</div>${cards(p)}`).join('')}`,[{t:'回結算',v:1,c:'g'}])}
+ for(;;){const a=await scene('home',`${tag('start','結算')}<h3>${ok?'同桌共修，全桌圓滿':'這一趟，辛苦了'}</h3><div class="d">${esc(why)}。全桌外功 ${fmt(sum)}，圓滿是 ${need}。存款不計分。</div><div class="rs">${r.map(x=>`<div>${pawn(x.p.c)}<span>${esc(x.p.n)}<small>脾氣毛病 ${fmt(x.p.temper)}，外功 ${fmt(x.m)}${x.p.tao?'（含求道 +30）':''}</small></span><strong>${x.g}</strong></div>`).join('')}</div><div class="d">回鄉：脾氣毛病 0，且外功 300 以上。\n在路上：達成一項，或外功 200 以上。</div>`,[{t:'一起看抽到的慈語',v:1,c:'g'},{t:'帶一張慈語卡回家',v:3},{t:'分享給朋友',v:2},{t:'再玩一次',v:0}],{fx:ok||r.some(x=>x.g==='回鄉')?'party':'home'});
+  if(!a)break;if(a===2){await share();continue}if(a===3){let ks=[...new Set(G.ps.flatMap(p=>p.stories||[]))];if(!ks.length)ks=Object.keys(ST);await scene('home',`<h3>帶一張慈語卡回家</h3><div class="d">掃進去，這星期選一件小事去做。下次見面，互相問一聲：回歸了嗎？</div><div class="ks">${ks.map(k=>`<img src="assets/card-${k}.jpg" alt="慈語卡">`).join('')}</div>`,[{t:'回結算',v:1,c:'g'}]);continue}await scene('home',`<h3>抽到的慈語</h3>${G.ps.map((p,i)=>`<div class="d">${esc(p.n)}</div>${cards(p)}`).join('')}`,[{t:'回結算',v:1,c:'g'}])}
  G=null;$('#game').classList.add('hide');$('#home').classList.remove('hide');home()}
 const cards=p=>`<div class="list">${[...new Set(p.cards.map(x=>x.join()))].map(s=>{const[k,i]=s.split(','),c=D[k][i];return`<div>${esc(c.t)}${c.s?`<br><small style="color:var(--sub)">${esc(c.s)}</small>`:''}</div>`}).join('')||'<div>還沒有抽到慈語。</div>'}</div>`;
 // 畫面
-const cells=[];B.forEach((k,i)=>{const b=document.createElement('button'),[x,y]=xy(i);b.className='c '+k;b.style.gridArea=`${y+1}/${x+1}`;b.innerHTML=`<i>${i+1}</i>${N[k][0]}<small>${N[k][1]}</small>`;b.setAttribute('aria-label',`第 ${i+1} 格 ${N[k].join('')}`);b.onclick=()=>{if(!$('#sc').classList.contains('hide'))return;scene({start:'good',life:'good'}[k]||k,`${tag(k,`第 ${i+1} 格`)}<h3>${N[k].join('')}</h3><div class="d">${INFO[k]}</div>`,[{t:'關閉',v:1}])};$('#board').append(b);cells.push(b)});
+let cells=[],VR=-1;
+function board(r){if(VR===r)return;VR=r;cells.forEach(c=>c.remove());cells=[];$('#board').classList.toggle('inner',!!r);document.body.classList.toggle('gold',!!r);
+ (r?INN:OUT).forEach((k,i)=>{const b=document.createElement('button'),[x,y]=xy(i,r),ls=N[k].n.split('/');b.className=`c ${N[k].c} l${Math.max(...ls.map(s=>s.length))}`;b.style.gridArea=`${y+1}/${x+1}`;b.innerHTML=ls.join('<br>');
+  b.onclick=()=>{if(!$('#sc').classList.contains('hide'))return;scene({tao:'tao',wu:'wu',self:'self',merit:'merit',recite:'recite'}[k]||(EV[k]&&EV[k].bg)||(k==='daily'?'hall':'good'),`<h3>${plain(k)}</h3><div class="d">${N[k].i||`抽一張「${plain(k)}」的人生事件牌，金額照辦，再選怎麼面對。`}</div>`,[{t:'關閉',v:1}])};$('#board').append(b);cells.push(b)})}
 const tks=[];
-function show(){if(FAST||!G)return;const me=G.ps[G.turn];cells.forEach((c,i)=>c.classList.toggle('on',i===me.pos));
- G.ps.forEach((p,i)=>{let t=tks[i];if(!t){t=tks[i]=document.createElement('div');$('#board').append(t)}t.className='tk'+(p===me&&!G.over?' me':'');if(t.dataset.c!==p.c){t.dataset.c=p.c;t.innerHTML=pawn(p.c)}
-  const mates=G.ps.filter(q=>q.pos===p.pos),j=mates.indexOf(p),n=mates.length,[x,y]=xy(p.pos),w=t.offsetWidth/$('#board').offsetWidth*100||5.6;t.style.left=`${(x+(n>1?.5:.72))/9*100-w/2+(n>1?(j-(n-1)/2)*Math.min(3.4,8/n):0)}%`;t.style.top=`${(y+.5)/7*100-(n>3&&j%2?4:0)-2}%`;t.style.zIndex=p===me?9:5});
- $('#ps').innerHTML=G.ps.map((p,i)=>`<div class="p1 ${p===me?'on':''}" style="--pc:${p.c};margin-bottom:10px"><div class="ph">${pawn(p.c)}<b>${esc(p.n)}</b><span>${p.role}・第 ${Math.min(p.laps+1,3)} 圈</span></div><div class="bar">脾氣毛病<div><u style="width:${Math.min(100,p.temper*10)}%;background:#ff8f6b"></u></div><em>${fmt(p.temper)}</em></div><div class="bar">外功<div><u style="width:${Math.min(100,p.merit/3)}%;background:#6cc644"></u></div><em>${fmt(p.merit)}</em></div><div class="tg"><span>存款 ${p.money}</span>${debt(p)?`<span class="debt">欠款 ${debt(p)}</span>`:''}${p.tao?'<span>已求道</span>':''}${p.medals?`<span class="gold">免死金牌 ${p.medals}</span>`:''}${p.skip?'<span>下回合休息</span>':''}<button data-p="${i}">慈語 ${p.cards.length}</button></div></div>`).join('');
- $('#log').innerHTML=G.log.map(esc).join('<br>')||'從起點出發。'}
-$('#ps').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&$('#sc').classList.contains('hide')){const p=G.ps[b.dataset.p];scene('recite',`<h3>${esc(p.n)}的慈語</h3>${cards(p)}`,[{t:'關閉',v:1}])}};
-const RULE=`<h3>怎麼玩</h3><div class="d">目標：脾氣毛病降到 0，外功增加到 300。</div><table><tr><td>輪流擲骰</td><td>順時針前進。每經過起點領薪水 ${R.pay} 元，先還欠款。</td></tr><tr><td>修己・行功</td><td>大聲念慈語，再自問做到了嗎。做到領全額；還在努力就擲骰，4 以上領一半。</td></tr><tr><td>記誦</td><td>念出來，全桌跟著複誦。</td></tr><tr><td>求道</td><td>功德費 ${R.tao} 元，可向同桌借。得 2 張免死金牌，結算外功 +30。每人一次。</td></tr><tr><td>人生</td><td>順境可付 ${R.give} 元回饋，抽行功牌。逆境可面對、抱怨、跳過，或請同桌陪伴。</td></tr><tr><td>無常</td><td>存款歸零，回到起點。交一張免死金牌，可留一半。</td></tr><tr><td>免死金牌</td><td>也能跳過一次逆境。不能轉讓，第二圈走完回收。</td></tr><tr><td>結束</td><td>有人走完第三圈，或滿 1 小時。全桌外功達到人數 × ${R.table}，就是同桌共修圓滿。</td></tr></table>`;
+function show(){if(FAST||!G)return;const me=G.ps[G.turn],r=me.ring,W=r?7:9,H=r?5:7;board(r);cells.forEach((c,i)=>c.classList.toggle('on',i===me.pos));
+ G.ps.forEach((p,i)=>{let t=tks[i];if(!t){t=tks[i]=document.createElement('div');$('#board').append(t)}t.className='tk'+(p===me&&!G.over?' me':'')+(p.ring!==r?' hide':'');if(t.dataset.c!==p.c){t.dataset.c=p.c;t.innerHTML=pawn(p.c)}if(p.ring!==r)return;
+  const mates=G.ps.filter(q=>q.ring===r&&q.pos===p.pos),j=mates.indexOf(p),n=mates.length,[x,y]=xy(p.pos,r),w=t.offsetWidth/$('#board').offsetWidth*100||5.6;t.style.left=`${(x+(n>1?.5:.8))/W*100-w/2+(n>1?(j-(n-1)/2)*Math.min(3.4,8/n):0)}%`;t.style.top=`${(y+(r?.5:.44))/H*100-(n>3&&j%2?4:0)}%`;t.style.zIndex=p===me?9:5});
+ $('#ps').innerHTML=G.ps.map((p,i)=>`<div class="p1 ${p===me?'on':''} ${OPEN===i?'open':''}" data-q="${i}" style="--pc:${p.c}"><div class="ph">${pawn(p.c)}<b>${esc(p.n)}</b><span>${RN[p.ring]}・第 ${p.ring?Math.min(p.in+1,R.laps):p.laps+1} 圈</span></div><div class="bar">脾氣毛病<div><u style="width:${Math.min(100,p.temper*10)}%;background:#ff8f6b"></u></div><em>${fmt(p.temper)}</em></div><div class="bar">外功<div><u style="width:${Math.min(100,p.merit/3)}%;background:#6cc644"></u></div><em>${fmt(p.merit)}</em></div><div class="tg"><span>${p.role}</span><span>存款 ${p.money}</span>${debt(p)?`<span class="debt">欠款 ${debt(p)}</span>`:''}${p.medals?`<span class="gold">免死金牌 ${p.medals}</span>`:''}${p.skip?'<span>下回合休息</span>':''}<button data-p="${i}">慈語 ${p.cards.length}</button></div></div>`).join('');
+ $('#log').innerHTML=G.log.slice(0,3).map(esc).join('<br>')||'從起點出發。'}
+let OPEN=-1;
+$('#ps').onclick=e=>{const b=e.target.closest('[data-p]');if(!b){const q=e.target.closest('[data-q]');if(q){OPEN=OPEN===+q.dataset.q?-1:+q.dataset.q;show()}return}if(b&&$('#sc').classList.contains('hide')){const p=G.ps[b.dataset.p];scene('recite',`<h3>${esc(p.n)}的慈語</h3>${cards(p)}`,[{t:'關閉',v:1}])}};
+const RULE=`<h3>怎麼玩</h3><div class="d">目標：脾氣毛病降到 0，外功增加到 300，一起回家。</div><table><tr><td>人間路</td><td>大家從起點出發，輪流擲骰。走到求道並求道成功，就跳到回家路。</td></tr><tr><td>回家路</td><td>裡面是道場生活。走完 ${R.laps} 圈就到家，全桌一起結算。</td></tr><tr><td>求道</td><td>功德費 ${R.tao} 元，可向同桌借。得 2 張免死金牌，結算外功 +30。</td></tr><tr><td>修己・行功</td><td>大聲念慈語，再自問做到了嗎。做到領全額；還在努力就擲骰，4 以上領一半。</td></tr><tr><td>記誦</td><td>念出來，全桌跟著複誦。</td></tr><tr><td>家人・長輩・健康・工作</td><td>順境可付 ${R.give} 元回饋，抽行功牌。逆境可面對、抱怨、跳過，或請同桌陪伴。</td></tr><tr><td>無常</td><td>存款歸零，回到這一圈的起點。交一張免死金牌，可留一半。</td></tr><tr><td>免死金牌</td><td>也能跳過一次逆境。不能轉讓，回家路走完第一圈時回收。</td></tr><tr><td>粉紅色格子</td><td>真實故事，會送一張慈語卡。用手機掃進去，走一趟照見、行深、回歸。</td></tr><tr><td>薪水</td><td>每走完一圈領 ${R.pay} 元，先還欠款。</td></tr><tr><td>結束</td><td>有人到家，或滿 ${R.min} 分鐘。全桌外功達到人數 × ${R.table}，就是同桌共修圓滿。</td></tr></table>`;
 const how=()=>{if($('#sc').classList.contains('hide'))scene('merit',RULE,[{t:'知道了',v:1,c:'g'}])};$('#how').onclick=$('#how0').onclick=how;
 const URL0='https://dharmaoffering.github.io/words-of-compassion/';
 const share=async()=>{const a=await scene('home',`<h3>掃一掃，一起玩</h3><img src="assets/qr.png" alt="慈語回鄉路網址的 QR code" style="display:block;width:min(100%,46dvh,380px);margin:14px auto 6px"><div class="d" style="text-align:center;overflow-wrap:anywhere;font-size:16px">${URL0}</div>`,[{t:'關閉',v:0,c:'g'},{t:'複製網址',v:1}]);if(a){let ok=true;try{await navigator.clipboard.writeText(URL0)}catch(e){ok=false}$('#share').textContent=ok?'已複製網址':'無法複製，請手動選取';setTimeout(()=>$('#share').textContent='分享 QR code',2500)}};$('#share').onclick=share;
@@ -184,8 +264,8 @@ setInterval(()=>{if(G&&!G.over&&!document.hidden){G.sec++;const m=Math.max(0,Mat
 function home(){const s=store.get();$('#cont').classList.toggle('hide',!s);$('#pls').innerHTML=names.map((n,i)=>`<div class="pl">${pawn(COL[i])}<input maxlength="8" value="${esc(n)}" aria-label="第 ${i+1} 位玩家名字" data-k="${i}">${names.length>1?`<button data-x="${i}" aria-label="移除 ${esc(n)}">×</button>`:''}</div>`).join('');$('#add').disabled=names.length>5}
 $('#pls').oninput=e=>{names[e.target.dataset.k]=e.target.value};$('#pls').onclick=e=>{const x=e.target.dataset.x;if(x!=null){names.splice(x,1);home()}};
 $('#add').onclick=()=>{names.push('玩家'+'一二三四五六'[names.length]);home()};
-function enter(){$('#home').classList.add('hide');$('#game').classList.remove('hide');tks.forEach(t=>t.remove());tks.length=0;face($('#die'),1);$('#tm').textContent=`剩 ${Math.max(0,Math.ceil(R.min-G.sec/60))} 分`;scrollTo(0,0);show();requestAnimationFrame(show)}
-function fresh(ns){const rs=shuf([...ROLE]);return{ps:ns.map((n,i)=>({n:(n||'').trim()||'玩家'+'一二三四五六'[i],c:COL[i],role:rs[i].n,temper:rs[i].t,merit:rs[i].m,money:R.cash,medals:0,tao:false,pos:0,laps:0,skip:false,debts:[],cards:[]})),turn:0,deck:{},sec:0,log:[],over:false}}
+function enter(){$('#home').classList.add('hide');$('#game').classList.remove('hide');tks.forEach(t=>t.remove());tks.length=0;VR=-1;OPEN=-1;face($('#die'),1);$('#tm').textContent=`剩 ${Math.max(0,Math.ceil(R.min-G.sec/60))} 分`;scrollTo(0,0);show();requestAnimationFrame(show)}
+function fresh(ns){const rs=shuf([...ROLE]);return{ps:ns.map((n,i)=>({n:(n||'').trim()||'玩家'+'一二三四五六'[i],c:COL[i],role:rs[i].n,temper:rs[i].t,merit:rs[i].m,money:R.cash,medals:0,tao:false,ring:0,in:0,pos:0,laps:0,skip:false,debts:[],cards:[]})),turn:0,deck:{},sec:0,log:[],over:false}}
 $('#go').onclick=async()=>{G=fresh(names);enter();await scene('merit',`${tag('start','抽角色卡')}<h3>準備出發</h3><div class="d">每人起始存款 ${R.cash} 元。</div><div class="rs">${G.ps.map(p=>`<div>${pawn(p.c)}<span>${esc(p.n)}<small>脾氣毛病 ${p.temper}，外功 ${p.merit}</small></span><strong>${p.role}</strong></div>`).join('')}</div>`,[{t:'從起點出發',v:1,c:'o'}]);turn()};
 $('#cont').onclick=()=>{const s=store.get();if(s){G=s;enter();turn()}};
 addEventListener('resize',show);home();

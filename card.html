@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>慈語卡・慈語回鄉路</title><meta name="theme-color" content="#e9ebff">
+<style>@font-face{font-family:ZM;src:url(assets/font-c.woff2) format("woff2");font-display:swap}@font-face{font-family:HN;src:url(assets/font-d.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}body{font-family:ZM,HN,"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900;color:#1b2145;background:#e9ebff;min-height:100vh;transition:background .6s}body.s2{background:#e4f6c8}body.s3,body.s4,body.bag{background:#fff0c4}
+main{max-width:460px;margin:auto;padding:14px 14px 30px}.q{background:#fffdf6;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #1b214522}.q img{display:block;width:100%;height:210px;object-fit:cover;object-position:0 50%}.q p{font-size:24px;line-height:1.5;padding:16px 20px 2px;text-wrap:pretty}.q small{display:block;padding:0 20px 16px;color:#515a80;font-size:15px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.st span{text-align:center;border-radius:99px;padding:9px 0;font-size:19px;background:#fffb;color:#5d6688}.st .on{background:#1b2145;color:#fff}.st .ok{background:#ffd76a;color:#1b2145}
+.b{background:#fffdf6;border-radius:24px;padding:20px}h1{font-size:24px;line-height:1.45;text-wrap:pretty}.n{color:#515a80;font-size:16px;line-height:1.6;margin-top:6px}.j{border-radius:18px;background:#f1efff;padding:12px 16px;font-size:19px;line-height:1.55;margin-bottom:14px}.j small{display:block;font-size:14px;color:#515a80}.s3 .j,.s4 .j{background:#fff0c4}
+button,textarea{font:inherit;color:inherit;width:100%;text-align:left;border:2px solid #cfd6e8;background:#fff;border-radius:18px;padding:13px 18px;font-size:19px;line-height:1.4;margin-top:10px;min-height:52px;cursor:pointer}button.g{background:#ffa24d;border-color:#ffa24d;text-align:center}button.x{border:0;background:none;text-align:center;text-decoration:underline;color:#515a80;font-size:16px}button.sel{background:#e4f6c8;border-color:#8dc24a}textarea{height:88px;resize:none;font-size:17px;cursor:text}:focus-visible{outline:4px solid #ff8a1f}
+.it{display:flex;gap:12px;align-items:center;margin-top:10px}.it img{width:84px;height:64px;object-fit:cover;object-position:0 50%;border-radius:12px}.it span{flex:1}.it small{display:block;color:#515a80;font-size:14px}</style></head><body><main id="m"></main><script>
+// 每張卡：t 慈語、s 出處、img 插畫、a 照見、b 行深、c 回歸（j 經文、js 經文出處）
+const C={
+shoes:{n:'一紅一藍',t:'「內心謙下是功，眾生平等是德。」',s:'師尊叮嚀慈語　第 006 則',img:'slippers',
+a:{j:'人雖有南北，佛性本無南北。',js:'《六祖壇經》行由品',q:'最近有沒有哪個人，我心裡偷偷覺得他不如我？',o:['有，我想到一個人','好像有一點','現在還沒想到']},
+b:['真心說出他的一個優點','先開口跟他打招呼','聽他把話說完，不插嘴'],
+c:{j:'見性是功，平等是德。',js:'《六祖壇經》疑問品',q:'做了以後，心裡有什麼不一樣？',o:['輕鬆了一點','覺得和他更近了','還有點卡，想再試一次']}},
+birthday:{n:'生日快樂',t:'修道人要隨時放身內身外、心內心外罣礙，才會自在瀟洒。',s:'師尊叮嚀慈語　第 072 則',img:'birthday',
+a:{j:'不是風動，不是幡動，仁者心動。',js:'《六祖壇經》行由品',q:'有哪一句話，別人隨口一說，我就會被刺到？',o:['有，馬上就想到了','有好幾句','現在還沒想到']},
+b:['下次聽到，先笑一下再回答','跟信得過的人，說出我真正在意的事','想想我隨口開過誰的玩笑，去關心他'],
+c:{j:'言語觸刺欺爭之時，並將為空，不思酬害。',js:'《六祖壇經》定慧品',q:'那句話再來一次，還會那麼刺嗎？',o:['好像沒那麼刺了','還是會，但我看見了','我笑得出來了']}},
+redlight:{n:'半夜的紅燈',t:'二六時中，起心動念、行事作為，勿昧良心。',s:'〈師尊良心經〉',img:'redlight',
+a:{j:'若心口俱善，內外一如，定慧即等。',js:'《六祖壇經》定慧品',q:'沒有人看見的時候，我最容易放過自己的是哪件小事？',o:['有，我知道是哪一件','好像不只一件','現在還沒想到']},
+b:['做好一件沒有人會知道的小事','把那件小事，這星期都守住','做了好事，也不告訴任何人'],
+c:{j:'常自見己過，與道即相當。',js:'《六祖壇經》般若品',q:'不被看見的時候，心裡感覺怎麼樣？',o:['很安靜','有點想讓人知道','覺得踏實']}}};
+const $=document.querySelector('#m'),K='huixiang-card-',get=i=>{try{return JSON.parse(localStorage.getItem(K+i))||{}}catch(e){return{}}},put=(i,s)=>{try{localStorage.setItem(K+i,JSON.stringify(s))}catch(e){}},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let id=new URLSearchParams(location.search).get('c'),S=C[id]?get(id):{},c=C[id];
+const stage=s=>s.c!=null&&s.done?4:s.back?3:s.b!=null?2.5:s.a!=null?2:1,NM={1:'還沒開始',2:'照見了',2.5:'行深中，做完再回來',3:'快回來了',4:'回歸了'};
+function bag(){document.body.className='bag';const ks=Object.keys(C).filter(k=>get(k).seen);$.innerHTML=`<div class="b"><h1>我的慈語卡</h1><div class="n">只存在這支手機的瀏覽器裡，別人看不到。</div>${ks.map(k=>`<button class="it" data-go="${k}"><img src="assets/${C[k].img}.jpg" alt=""><span>${C[k].n}<small>${NM[stage(get(k))]}</small></span></button>`).join('')||'<div class="n">還沒有卡。在遊戲裡遇到故事，掃一掃就會出現在這裡。</div>'}</div>`}
+function go(){if(!c)return bag();const n=stage(S),f=Math.floor(n);document.body.className='s'+f;const li=(k,a)=>a.map((x,i)=>`<button data-k="${k}" data-i="${i}" class="${S[k]===i&&k==='c'?'sel':''}">${x}</button>`).join(''),J=x=>`<div class="j">${x.j}<small>${x.js}</small></div>`;
+ const body=n===1?J(c.a)+`<h1>${c.a.q}</h1><div class="n">看見就好，不用說出來，也沒有人會看到。</div>${li('a',c.a.o)}`:n===2?`<h1>這星期，選一件小事去做。</h1><div class="n">做得到，比做得大重要。</div>${li('b',c.b)}`:n===2.5?`<h1>我這星期要做的事</h1><button class="sel" style="cursor:default">${c.b[S.b]}</button><div class="n">現在可以把手機放下了。等真的做了，再打開這一頁，或再掃一次同一張卡。</div><button class="g" data-k="back" data-i="1">我做了，回來了</button><button class="x" data-k="rb">換一件事</button>`:n===3?J(c.c)+`<h1>${c.c.q}</h1><div class="n">我做了：${c.b[S.b]}</div>${li('c',c.c.o)}<textarea id="w" maxlength="120" aria-label="寫一句話給自己" placeholder="想記下一句話給自己，可以寫在這裡">${esc(S.w||'')}</textarea><button class="g" data-k="done" ${S.c==null?'disabled style="opacity:.45"':''}>收好這張卡</button>`:`<h1>這句慈語，回到你心裡了。</h1><div class="n">我做了：${c.b[S.b]}<br>我發現：${c.c.o[S.c]}${S.w?'<br>我想說：'+esc(S.w):''}</div><div class="j" style="margin-top:14px">${c.c.j}<small>${c.c.js}</small></div><button class="g" data-go="">看我的慈語卡</button><button class="x" data-k="again">再走一趟</button>`;
+ $.innerHTML=`<div class="q"><img src="assets/${c.img}.jpg" alt="${c.n}"><p>${c.t}</p><small>${c.s}</small></div><div class="st">${['照見','行深','回歸'].map((t,i)=>`<span class="${n>=4||i+1<f?'ok':i+1===f?'on':''}">${t}</span>`).join('')}</div><div class="b">${body}</div>${n<4?'<button class="x" data-go="">我的慈語卡</button>':''}`}
+if(c){S.seen=1;put(id,S)}
+$.addEventListener('input',e=>{if(e.target.id==='w'){S.w=e.target.value;put(id,S)}});
+$.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go!=null){id=b.dataset.go;c=C[id];S=c?get(id):{};go();scrollTo(0,0);return}const k=b.dataset.k;if(!k)return;if(k==='rb')delete S.b;else if(k==='again')S={seen:1};else if(k==='done')S.done=1;else S[k]=+b.dataset.i;put(id,S);const y=scrollY;go();scrollTo(0,k==='c'?y:0)};go();
+</script></body></html>
